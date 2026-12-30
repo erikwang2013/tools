@@ -1,3 +1,4 @@
+const { waitFor } = require("./helpers/wait")
 const test = require("node:test")
 const assert = require("node:assert/strict")
 const net = require("node:net")
@@ -72,7 +73,7 @@ test("retries a digest challenge once", async () => {
     event => events.push(event)
   )
   session.send()
-  await new Promise(resolve => setTimeout(resolve, 150))
+  await waitFor(() => requests.filter(r => r.startsWith("DESCRIBE")).length === 2 && events.some(e => e.type === "data" && e.payload.data === "sdp"))
   assert.equal(requests.filter(request => request.startsWith("DESCRIBE")).length, 2)
   assert.ok(events.some(event => event.type === "log" && /RTSP 200/.test(event.payload.message)))
   assert.ok(events.some(event => event.type === "data" && event.payload.data === "sdp"))

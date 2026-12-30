@@ -1,3 +1,4 @@
+const { waitFor } = require("./helpers/wait")
 const test = require("node:test")
 const assert = require("node:assert/strict")
 const net = require("node:net")
@@ -83,7 +84,7 @@ test("connects, creates a stream and starts play", async () => {
   )
   assert.equal(session.ready.app, "app")
   assert.equal(session.ready.streamName, "stream")
-  await new Promise(resolve => setTimeout(resolve, 200))
+  await waitFor(() => fixture.commands.includes("play"))
   assert.ok(fixture.commands.includes("connect"))
   assert.ok(fixture.commands.includes("createStream"))
   assert.ok(fixture.commands.includes("play"))

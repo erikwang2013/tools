@@ -1,3 +1,4 @@
+const { waitFor } = require("./helpers/wait")
 const test = require("node:test")
 const assert = require("node:assert/strict")
 const { SessionManager } = require("../lib/session")
@@ -79,7 +80,7 @@ test("closes an adapter that resolves after the open timeout", async () => {
   }
   const mgr = new SessionManager({ adapters: { late: adapter }, emit: () => {}, openTimeoutMs: 5 })
   await assert.rejects(() => mgr.open("a", "late", {}), /timed out/i)
-  await new Promise(resolve => setTimeout(resolve, 60))
+  await waitFor(() => closed === 1)
   assert.equal(closed, 1)
 })
 
@@ -101,7 +102,7 @@ test("closes a late adapter after a close during open and emits one closed", asy
   const opening = mgr.open("a", "late", {})
   assert.equal(mgr.close("a"), true)
   await assert.rejects(() => opening, /timed out/i)
-  await new Promise(resolve => setTimeout(resolve, 70))
+  await waitFor(() => closed === 1 && events.length === 1)
   assert.equal(closed, 1)
   assert.deepEqual(events.map(e => e.type), ["closed"])
   await assert.rejects(() => mgr.send("a", {}), /unknown session/i)

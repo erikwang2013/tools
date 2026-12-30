@@ -75,3 +75,7 @@ ruvector.db
 
 # Codex local configuration
 .codex/
+
+# Local agent instructions (ruflo init output)
+/AGENTS.md
+/CLAUDE.md

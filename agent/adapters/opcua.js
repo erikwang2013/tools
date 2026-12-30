@@ -1,13 +1,16 @@
 const fs = require("node:fs")
 const os = require("node:os")
 const path = require("node:path")
-const { spawnSync } = require("node:child_process")
+const { execFile } = require("node:child_process")
+const { promisify } = require("node:util")
+const execFileAsync = promisify(execFile)
+const CERT_LOCK_TIMEOUT_MS = 15000
 
 let opcua
 
 // node-opcua's default certificate generator can fail on OpenSSL 3. Security
 // mode None still initializes a client certificate, so create a minimal one.
-function ensureCertificate() {
+async function ensureCertificate() {
   const dir = path.join(os.homedir(), ".all-fc-agent", "opcua")
   const certificateFile = path.join(dir, "cert.pem")
   const privateKeyFile = path.join(dir, "key.pem")
@@ -16,7 +19,27 @@ function ensureCertificate() {
   }
   try {
     fs.mkdirSync(dir, { recursive: true, mode: 0o700 })
-    const result = spawnSync(
+  } catch {
+    return null
+  }
+  const lockFile = path.join(dir, "generate.lock")
+  const deadline = Date.now() + CERT_LOCK_TIMEOUT_MS
+  for (;;) {
+    try {
+      fs.closeSync(fs.openSync(lockFile, "wx"))
+      break
+    } catch (error) {
+      if (error.code !== "EEXIST") return null
+      if (fs.existsSync(certificateFile) && fs.existsSync(privateKeyFile)) {
+        return { certificateFile, privateKeyFile }
+      }
+      if (Date.now() > deadline) return null
+      await new Promise(resolve => setTimeout(resolve, 100))
+    }
+  }
+  const tmpDir = fs.mkdtempSync(path.join(dir, ".tmp-"))
+  try {
+    await execFileAsync(
       "openssl",
       [
         "req",
@@ -25,9 +48,9 @@ function ensureCertificate() {
         "rsa:2048",
         "-nodes",
         "-keyout",
-        privateKeyFile,
+        path.join(tmpDir, "key.pem"),
         "-out",
-        certificateFile,
+        path.join(tmpDir, "cert.pem"),
         "-days",
         "3650",
         "-subj",
@@ -37,9 +60,20 @@ function ensureCertificate() {
       ],
       { stdio: "ignore" }
     )
-    if (result.status === 0) return { certificateFile, privateKeyFile }
-  } catch {}
-  return null
+    fs.renameSync(path.join(tmpDir, "key.pem"), privateKeyFile)
+    fs.chmodSync(privateKeyFile, 0o600)
+    fs.renameSync(path.join(tmpDir, "cert.pem"), certificateFile)
+    return { certificateFile, privateKeyFile }
+  } catch {
+    return null
+  } finally {
+    try {
+      fs.rmSync(tmpDir, { recursive: true, force: true })
+    } catch {}
+    try {
+      fs.unlinkSync(lockFile)
+    } catch {}
+  }
 }
 
 function loadOpcua() {
@@ -67,7 +101,7 @@ function dataTypeFor(value) {
 
 module.exports = {
   id: "opcua",
-  create(config = {}, emit) {
+  async create(config = {}, emit) {
     try {
       loadOpcua()
     } catch (error) {
@@ -78,7 +112,7 @@ module.exports = {
     if (!["browse", "read", "write"].includes(action)) {
       return Promise.reject(new Error("unsupported action"))
     }
-    const certificate = ensureCertificate()
+    const certificate = await ensureCertificate()
     const client = opcua.OPCUAClient.create({
       endpointMustExist: false,
       securityMode: opcua.MessageSecurityMode.None,

@@ -1,3 +1,4 @@
+const { waitFor } = require("./helpers/wait")
 const test = require("node:test")
 const assert = require("node:assert/strict")
 const net = require("node:net")
@@ -54,7 +55,7 @@ test("adapter calls a mock Dubbo server", async () => {
     event => events.push(event)
   )
   session.send({ encoding: "utf8", data: '["a"]' })
-  await new Promise(resolve => setTimeout(resolve, 100))
+  await waitFor(() => events.some(event => event.type === "data"))
   const data = events.find(event => event.type === "data")
   assert.ok(data)
   assert.equal(JSON.parse(data.payload.data).result, "ok")

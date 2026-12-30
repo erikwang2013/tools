@@ -26,3 +26,5 @@ jobs:
         run: npm --prefix agent ci
       - name: Unit tests
         run: npm run test:agent && npm run test:unit
+      - name: Build static site
+        run: npm run generate

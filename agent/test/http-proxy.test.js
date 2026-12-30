@@ -80,6 +80,21 @@ test("proxies a request with token and CORS", async () => {
   await new Promise(resolve => upstream.close(resolve))
 })
 
+test("times out when the upstream never sends a response", async () => {
+  const { fetchUpstream } = require("../lib/fetch-upstream")
+  const silent = http.createServer(() => {})
+  await new Promise(resolve => silent.listen(0, "127.0.0.1", resolve))
+  try {
+    await assert.rejects(
+      fetchUpstream({ url: `http://127.0.0.1:${silent.address().port}/`, timeoutMs: 150 }),
+      error => error.code === "ETIMEDOUT"
+    )
+  } finally {
+    silent.closeAllConnections()
+    await new Promise(resolve => silent.close(resolve))
+  }
+})
+
 test("keeps binary responses base64 encoded", async () => {
   const upstream = await upstreamServer()
   const target = `http://127.0.0.1:${upstream.address().port}/binary`

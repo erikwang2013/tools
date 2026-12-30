@@ -1,3 +1,4 @@
+const { waitFor } = require("./helpers/wait")
 const test = require("node:test")
 const assert = require("node:assert/strict")
 const net = require("node:net")
@@ -52,7 +53,7 @@ test("connects, subscribes, sends and receives", async () => {
     event => events.push(event)
   )
   session.send({ encoding: "utf8", data: "hi" })
-  await new Promise(resolve => setTimeout(resolve, 100))
+  await waitFor(() => received.includes("SUBSCRIBE") && received.includes("SEND") && events.some(event => event.type === "data"))
   assert.ok(received.includes("SUBSCRIBE"))
   assert.ok(received.includes("SEND"))
   assert.equal(Buffer.from(events.find(event => event.type === "data").payload.data, "base64").toString(), "hello")

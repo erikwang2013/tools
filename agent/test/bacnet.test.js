@@ -1,3 +1,4 @@
+const { waitFor } = require("./helpers/wait")
 const test = require("node:test")
 const assert = require("node:assert/strict")
 const dgram = require("node:dgram")
@@ -83,7 +84,7 @@ test("reads a property from a mock BACnet device", async () => {
     event => events.push(event)
   )
   session.send()
-  await new Promise(resolve => setTimeout(resolve, 100))
+  await waitFor(() => events.some(event => event.type === "data"))
   const data = events.find(event => event.type === "data")
   assert.ok(data)
   assert.equal(JSON.parse(data.payload.data).values[0], 7.5)

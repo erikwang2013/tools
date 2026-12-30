@@ -72,6 +72,11 @@
   color: var(--fg-color);
 }
 
+.tabs a:focus-visible {
+  outline: 2px solid var(--ac-color);
+  outline-offset: 2px;
+}
+
 .tabs li.is-active a {
   background: var(--ac-soft);
   color: var(--ac-color);

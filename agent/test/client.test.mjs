@@ -2,8 +2,10 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import WebSocket from "ws"
 import { createRequire } from "node:module"
+import waitHelper from "./helpers/wait.js"
 import { AgentClient } from "../../functions/agent-client.mjs"
 const require = createRequire(import.meta.url)
+const { waitFor } = waitHelper
 const { createAgentServer } = require("../lib/server")
 
 const echo = {
@@ -39,7 +41,7 @@ test("connects, opens, sends and receives", async () => {
   const { sessionId, payload } = await client.open("echo", {})
   assert.deepEqual(payload, { greeted: true })
   await client.send(sessionId, { encoding: "utf8", data: "hi" })
-  await new Promise(r => setTimeout(r, 50))
+  await waitFor(() => seen.some(e => e.type === "data" && e.payload.data === "hi"))
   assert.equal(
     seen.some(e => e.type === "data" && e.payload.data === "hi"),
     true

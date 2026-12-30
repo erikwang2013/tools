@@ -15,7 +15,7 @@
 </template>
 
 <script>
-const { SITE_URL, ROUTES: SEO } = require("~/seo/routes")
+const { SITE_URL, getRouteSeo } = require("~/seo/routes")
 
 export default {
   components: {
@@ -29,7 +29,7 @@ export default {
     const parts = this.$route.path.replace(/\/+$/, "").split("/").filter(Boolean)
     if (parts.length && locales.includes(parts[0])) parts.shift()
     const path = parts.length ? `/${parts.join("/")}` : "/"
-    const seo = SEO[path] || SEO["/"]
+    const seo = getRouteSeo(path, this.$i18n.locale)
     const pathname = this.$route.path.replace(/\/+$/, "") || "/"
     const canonical = `${SITE_URL}${pathname === "/" ? "/" : pathname}`
     return {

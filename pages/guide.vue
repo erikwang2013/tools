@@ -11,7 +11,7 @@
         </nuxt-link>
         <a
           class="guide-button ghost"
-          href="https://github.com/erikwang2013/tools/tree/v1.11.1"
+          href="https://github.com/erikwang2013/tools/tree/master"
           target="_blank"
           rel="noopener"
         >
@@ -70,7 +70,7 @@
       <div class="link-grid">
         <a
           class="link-card"
-          href="https://github.com/erikwang2013/tools/tree/v1.11.1"
+          href="https://github.com/erikwang2013/tools/tree/master"
           target="_blank"
           rel="noopener"
         >
@@ -83,7 +83,7 @@
         </a>
         <a
           class="link-card"
-          href="https://github.com/erikwang2013/tools/blob/v1.11.1/docs/protocol-lab.md"
+          href="https://github.com/erikwang2013/tools/blob/master/docs/protocol-lab.md"
           target="_blank"
           rel="noopener"
         >

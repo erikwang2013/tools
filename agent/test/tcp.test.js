@@ -1,3 +1,4 @@
+const { waitFor } = require("./helpers/wait")
 const test = require("node:test")
 const assert = require("node:assert/strict")
 const net = require("node:net")
@@ -13,10 +14,10 @@ test("connects, echoes data and emits base64 payloads", async () => {
     e => events.push(e)
   )
   await session.send({ encoding: "utf8", data: "ping" })
-  await new Promise(r => setTimeout(r, 100))
+  await waitFor(() => events.some(e => e.type === "data"))
   assert.equal(events.some(e => e.type === "data" && e.payload.data === "cGluZw=="), true)
   session.close()
-  await new Promise(r => setTimeout(r, 50))
+  await waitFor(() => events.some(e => e.type === "closed"))
   assert.equal(events.at(-1).type, "closed")
   await new Promise(r => server.close(r))
 })
@@ -33,7 +34,7 @@ test("line framing emits complete lines and the final remainder", async () => {
     { host: "127.0.0.1", port: server.address().port, encoding: "utf8", framing: "line" },
     e => events.push(e)
   )
-  await new Promise(r => setTimeout(r, 150))
+  await waitFor(() => events.filter(e => e.type === "data").length >= 3)
   assert.deepEqual(
     events.filter(e => e.type === "data").map(e => e.payload.data),
     ["a", "b", "c"]

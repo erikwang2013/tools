@@ -385,5 +385,7 @@
   "about_intro": "All-FC（原名 All-FC）是一个免费、本地优先的 API 调试与多协议工作台。",
   "about_ack_title": "开源致谢",
   "about_ack_intro": "All-FC 基于以下开源项目与参考资料构建，感谢它们的作者与维护者：",
-  "about_license_note": "本项目采用 MIT 许可证。"
+  "about_license_note": "本项目采用 MIT 许可证。",
+  "show_password": "显示密码",
+  "hide_password": "隐藏密码"
 }

@@ -8,8 +8,8 @@ export const meta = {
 }
 const {
   SITE_URL: siteUrl,
-  ROUTES: seoRoutes,
-  GUIDE_HOWTO,
+  getRouteSeo,
+  getGuideHowto,
 } = require("./seo/routes")
 const defaultLocale = "cn"
 const locales = [
@@ -411,6 +411,12 @@ export default {
       // The default offline route matches every GET request, so it would cache
       // arbitrary API responses. Keep only the hashed /_nuxt/ asset cache.
       offline: false,
+      // Self-hosted workbox (copied from workbox-cdn into static/workbox) so the
+      // service worker never executes third-party CDN scripts.
+      workboxURL: `${routerBase.router.base}workbox/workbox-sw.js`,
+      config: {
+        modulePathPrefix: `${routerBase.router.base}workbox`,
+      },
     },
     manifest: {
       name: meta.name,
@@ -529,7 +535,7 @@ export default {
               new RegExp(`^/(${locales.map(l => l.code).join("|")})(?=/|$)`),
               ""
             ) || "/"
-            const seo = seoRoutes[pagePath] || seoRoutes["/"]
+            const seo = getRouteSeo(pagePath, locale.code)
             const pageTitle = `${seo.title} · All-FC`
             const description = escapeHtml(seo.description)
             const breadcrumb = {
@@ -546,15 +552,16 @@ export default {
             const ld = `<script type="application/ld+json" data-hid="breadcrumb-ld-json">${escapeJson(
               breadcrumb
             )}</script>`
+            const howToData = getGuideHowto(locale.code)
             const howTo =
               pagePath === "/guide"
                 ? `<script type="application/ld+json" data-hid="guide-howto-json">${escapeJson({
                     "@context": "https://schema.org",
                     "@type": "HowTo",
-                    name: GUIDE_HOWTO.name,
+                    name: howToData.name,
                     description: seo.description,
-                    inLanguage: "zh-CN",
-                    step: GUIDE_HOWTO.steps.map((text, i) => ({
+                    inLanguage: locale.iso,
+                    step: howToData.steps.map((text, i) => ({
                       "@type": "HowToStep",
                       position: i + 1,
                       text,

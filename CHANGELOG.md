@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.13.0 (2026-12-30)
+
+**Accessibility, localized SEO, self-hosted workbox and hardening**
+
+- Accessibility: visible `:focus-visible` outlines for tabs and switches; aria-labels added to icon-only buttons across the request, GraphQL, settings and layout pages; password visibility strings localized.
+- History no longer persists pre-request script bodies, so environment secrets are no longer copied into localStorage; corrupted history JSON is tolerated.
+- Localized SEO: English titles, descriptions and HowTo metadata for every non-default locale; route metadata helpers covered by tests.
+- UI: copy/download/clear buttons use reactive state instead of rewriting DOM via innerHTML; download file names sanitized; empty GraphQL header keys ignored; guide source/docs links point to master.
+- Agent: upstream proxy requests get a default 120 s response-header timeout (configurable); 16 MiB request bodies return 413 instead of a reset socket; OPC UA certificate generation is async, lock-protected and written atomically.
+- Build/ops: workbox is self-hosted under `static/workbox` (CSP no longer allows cdn.jsdelivr.net); CI now also runs `npm run generate`; local `AGENTS.md`/`CLAUDE.md` are git-ignored; fixed-sleep agent tests replaced with a `waitFor` polling helper.
+
 ## v1.12.1 (2026-12-30)
 
 **README corrections and CI fix**

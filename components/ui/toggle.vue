@@ -36,6 +36,12 @@ div {
   cursor: pointer;
 }
 
+div[role="switch"]:focus-visible {
+  outline: 2px solid var(--ac-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 label.caption {
   vertical-align: middle;
   cursor: pointer;

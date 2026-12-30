@@ -10,7 +10,7 @@
                 <label for="generatedCode">{{ $t("javascript_code") }}</label>
                 <div>
                   <nuxt-link :to="localePath('guide')" v-tooltip="$t('guide')">
-                    <button class="icon">
+                    <button class="icon" :aria-label="$t('guide')">
                       <pw-icon name="help" />
                     </button>
                   </nuxt-link>
@@ -257,7 +257,7 @@
                         class="icon"
                         @click="$refs.payload.click()"
                         v-tooltip="$t('import_json')"
-                      >
+                       :aria-label="$t('import_json')">
                         <pw-icon name="post_add" />
                       </button>
                     </label>
@@ -318,7 +318,7 @@
                       @click="removeRequestBodyParam(index)"
                       v-tooltip.bottom="$t('delete')"
                       id="delParam"
-                    >
+                     :aria-label="$t('delete')">
                       <pw-icon name="delete" />
                     </button>
                   </li>
@@ -369,7 +369,7 @@
                 id="show-modal"
                 @click="showModal = true"
                 v-tooltip.bottom="$t('import_curl')"
-              >
+               :aria-label="$t('import_curl')">
                 <pw-icon name="import_export" />
               </button>
               <button
@@ -377,6 +377,7 @@
                 id="code"
                 @click="isHidden = !isHidden"
                 :disabled="!isValidURL"
+                :aria-label="isHidden ? $t('show_code') : $t('hide_code')"
                 v-tooltip.bottom="{
                   content: isHidden ? $t('show_code') : $t('hide_code'),
                 }"
@@ -392,6 +393,7 @@
                     : $t('hide_prerequest_script'),
                 }"
                 @click="showPreRequestScript = !showPreRequestScript"
+                :aria-label="!showPreRequestScript ? $t('show_prerequest_script') : $t('hide_prerequest_script')"
               >
                 <pw-icon
                   v-if="!showPreRequestScript"
@@ -407,6 +409,7 @@
                   content: !testsEnabled ? 'Enable Tests' : 'Disable Tests',
                 }"
                 @click="testsEnabled = !testsEnabled"
+                :aria-label="!testsEnabled ? 'Enable Tests' : 'Disable Tests'"
               >
                 <pw-icon
                   v-if="!testsEnabled"
@@ -421,12 +424,11 @@
                 class="icon"
                 @click="copyRequest"
                 id="copyRequest"
-                ref="copyRequest"
                 :disabled="!isValidURL"
                 v-tooltip.bottom="$t('copy_request_link')"
+                :aria-label="$t('copy_request_link')"
               >
-                <pw-icon v-if="navigatorShare" name="share" />
-                <pw-icon v-else name="file-copy" />
+                <pw-icon :name="copyRequestDone ? 'done' : navigatorShare ? 'share' : 'file-copy'" />
               </button>
               <button
                 class="icon"
@@ -435,16 +437,16 @@
                 ref="saveRequest"
                 :disabled="!isValidURL"
                 v-tooltip.bottom="$t('save_to_collections')"
-              >
+               :aria-label="$t('save_to_collections')">
                 <pw-icon name="save" />
               </button>
               <button
                 class="icon"
-                @click="clearContent('', $event)"
+                @click="clearContent('')"
                 v-tooltip.bottom="$t('clear_all')"
-                ref="clearAll"
+                :aria-label="$t('clear_all')"
               >
-                <pw-icon name="clear_all" />
+                <pw-icon :name="clearAllDone ? 'done' : 'clear_all'" />
               </button>
             </span>
           </div>
@@ -457,7 +459,7 @@
                 <label for="generatedCode">{{ $t("javascript_code") }}</label>
                 <div>
                   <nuxt-link :to="localePath('guide')" v-tooltip="$t('guide')">
-                    <button class="icon">
+                    <button class="icon" :aria-label="$t('guide')">
                       <pw-icon name="help" />
                     </button>
                   </nuxt-link>
@@ -481,9 +483,9 @@
                   <div>
                     <button
                       class="icon"
-                      @click="clearContent('tests', $event)"
+                      @click="clearContent('tests')"
                       v-tooltip.bottom="$t('clear')"
-                    >
+                     :aria-label="$t('clear')">
                       <pw-icon name="clear_all" />
                     </button>
                   </div>
@@ -519,9 +521,9 @@
                       <div>
                         <button
                           class="icon"
-                          @click="clearContent('auth', $event)"
+                          @click="clearContent('auth')"
                           v-tooltip.bottom="$t('clear')"
-                        >
+                         :aria-label="$t('clear')">
                           <pw-icon name="clear_all" />
                         </button>
                       </div>
@@ -555,6 +557,7 @@
                         id="switchVisibility"
                         ref="switchVisibility"
                         @click="switchVisibility"
+                        :aria-label="passwordFieldType === 'text' ? $t('hide_password') : $t('show_password')"
                       >
                         <pw-icon v-if="passwordFieldType === 'text'" name="visibility" />
                         <pw-icon v-if="passwordFieldType !== 'text'" name="visibility-off" />
@@ -571,7 +574,7 @@
                         class="icon"
                         @click="showTokenList = !showTokenList"
                         v-tooltip.bottom="$t('use_token')"
-                      >
+                       :aria-label="$t('use_token')">
                         <pw-icon name="open_in_new" />
                       </button>
                       <button
@@ -579,7 +582,7 @@
                         class="icon"
                         @click="showTokenRequest = !showTokenRequest"
                         v-tooltip.bottom="$t('get_token')"
-                      >
+                       :aria-label="$t('get_token')">
                         <pw-icon name="vpn_key" />
                       </button>
                     </div>
@@ -610,21 +613,21 @@
                           class="icon"
                           @click="showTokenRequestList = true"
                           v-tooltip.bottom="$t('manage_token_req')"
-                        >
+                         :aria-label="$t('manage_token_req')">
                           <pw-icon name="library_add" />
                         </button>
                         <button
                           class="icon"
-                          @click="clearContent('access_token', $event)"
+                          @click="clearContent('access_token')"
                           v-tooltip.bottom="$t('clear')"
-                        >
+                         :aria-label="$t('clear')">
                           <pw-icon name="clear_all" />
                         </button>
                         <button
                           class="icon"
                           @click="showTokenRequest = false"
                           v-tooltip.bottom="$t('close')"
-                        >
+                         :aria-label="$t('close')">
                           <pw-icon name="close" />
                         </button>
                       </div>
@@ -725,9 +728,9 @@
                       <div>
                         <button
                           class="icon"
-                          @click="clearContent('headers', $event)"
+                          @click="clearContent('headers')"
                           v-tooltip.bottom="$t('clear')"
-                        >
+                         :aria-label="$t('clear')">
                           <pw-icon name="clear_all" />
                         </button>
                       </div>
@@ -780,7 +783,7 @@
                         @click="removeRequestHeader(index)"
                         v-tooltip.bottom="$t('delete')"
                         id="header"
-                      >
+                       :aria-label="$t('delete')">
                         <pw-icon name="delete" />
                       </button>
                     </li>
@@ -815,9 +818,9 @@
                       <div>
                         <button
                           class="icon"
-                          @click="clearContent('parameters', $event)"
+                          @click="clearContent('parameters')"
                           v-tooltip.bottom="$t('clear')"
-                        >
+                         :aria-label="$t('clear')">
                           <pw-icon name="clear_all" />
                         </button>
                       </div>
@@ -867,7 +870,7 @@
                         @click="removeRequestParam(index)"
                         v-tooltip.bottom="$t('delete')"
                         id="param"
-                      >
+                       :aria-label="$t('delete')">
                         <pw-icon name="delete" />
                       </button>
                     </li>
@@ -934,6 +937,7 @@
                     @click="ToggleExpandResponse"
                     ref="ToggleExpandResponse"
                     v-if="response.body"
+                    :aria-label="!expandResponse ? $t('expand_response') : $t('collapse_response')"
                     v-tooltip="{
                       content: !expandResponse ? $t('expand_response') : $t('collapse_response'),
                     }"
@@ -943,20 +947,20 @@
                   <button
                     class="icon"
                     @click="downloadResponse"
-                    ref="downloadResponse"
                     v-if="response.body"
                     v-tooltip="$t('download_file')"
+                    :aria-label="$t('download_file')"
                   >
-                    <pw-icon name="get_app" />
+                    <pw-icon :name="downloadResponseDone ? 'done' : 'get_app'" />
                   </button>
                   <button
                     class="icon"
                     @click="copyResponse"
-                    ref="copyResponse"
                     v-if="response.body"
                     v-tooltip="$t('copy_response')"
+                    :aria-label="$t('copy_response')"
                   >
-                    <pw-icon name="file_copy" />
+                    <pw-icon :name="copyResponseDone ? 'done' : 'file_copy'" />
                   </button>
                 </div>
               </div>
@@ -1028,7 +1032,7 @@
               <div class="flex-wrap">
                 <h3 class="title">{{ $t("import_curl") }}</h3>
                 <div>
-                  <button class="icon" @click="showModal = false">
+                  <button class="icon" :aria-label="$t('close')" @click="showModal = false">
                     <pw-icon name="close" />
                   </button>
                 </div>
@@ -1052,7 +1056,7 @@
           <div class="flex-wrap">
             <span></span>
             <span>
-              <button class="icon" @click="showModal = false">
+              <button class="icon" :aria-label="$t('close')" @click="showModal = false">
                 {{ $t("cancel") }}
               </button>
               <button class="icon primary" @click="handleImport">
@@ -1070,7 +1074,7 @@
               <div class="flex-wrap">
                 <h3 class="title">{{ $t("generate_code") }}</h3>
                 <div>
-                  <button class="icon" @click="isHidden = true">
+                  <button class="icon" :aria-label="$t('close')" @click="isHidden = true">
                     <pw-icon name="close" />
                   </button>
                 </div>
@@ -1100,10 +1104,10 @@
                     class="icon"
                     @click="copyRequestCode"
                     id="copyRequestCode"
-                    ref="copyRequestCode"
                     v-tooltip="$t('copy_code')"
+                    :aria-label="$t('copy_code')"
                   >
-                    <pw-icon name="file_copy" />
+                    <pw-icon :name="copyRequestCodeDone ? 'done' : 'file_copy'" />
                   </button>
                 </div>
               </div>
@@ -1127,7 +1131,7 @@
               <div class="flex-wrap">
                 <h3 class="title">{{ $t("manage_token") }}</h3>
                 <div>
-                  <button class="icon" @click="showTokenList = false">
+                  <button class="icon" :aria-label="$t('close')" @click="showTokenList = false">
                     <pw-icon name="close" />
                   </button>
                 </div>
@@ -1143,9 +1147,9 @@
                 <div v-if="tokens.length != 0">
                   <button
                     class="icon"
-                    @click="clearContent('tokens', $event)"
+                    @click="clearContent('tokens')"
                     v-tooltip.bottom="$t('clear')"
-                  >
+                   :aria-label="$t('clear')">
                     <pw-icon name="clear_all" />
                   </button>
                 </div>
@@ -1174,7 +1178,7 @@
                   class="icon"
                   @click="useOAuthToken(token.value)"
                   v-tooltip.bottom="$t('use_token')"
-                >
+                 :aria-label="$t('use_token')">
                   <pw-icon name="input" />
                 </button>
               </li>
@@ -1183,7 +1187,7 @@
                   class="icon"
                   @click="removeOAuthToken(index)"
                   v-tooltip.bottom="$t('delete')"
-                >
+                 :aria-label="$t('delete')">
                   <pw-icon name="delete" />
                 </button>
               </li>
@@ -1203,7 +1207,7 @@
               <div class="flex-wrap">
                 <h3 class="title">{{ $t("manage_token_req") }}</h3>
                 <div>
-                  <button class="icon" @click="showTokenRequestList = false">
+                  <button class="icon" :aria-label="$t('close')" @click="showTokenRequestList = false">
                     <pw-icon name="close" />
                   </button>
                 </div>
@@ -1222,7 +1226,7 @@
                     class="icon"
                     @click="showTokenRequestList = false"
                     v-tooltip.bottom="$t('use_token_req')"
-                  >
+                   :aria-label="$t('use_token_req')">
                     <pw-icon name="input" />
                   </button>
                   <button
@@ -1230,7 +1234,7 @@
                     class="icon"
                     @click="removeOAuthTokenReq"
                     v-tooltip.bottom="$t('delete')"
-                  >
+                   :aria-label="$t('delete')">
                     <pw-icon name="delete" />
                   </button>
                 </div>
@@ -1372,9 +1376,11 @@ export default {
       testScript: "// pw.expect('variable').toBe('value');",
       preRequestScript: "// pw.env.set('variable', 'value');",
       testReports: null,
-      copyButton: "⧉",
-      downloadButton: "↓",
-      doneButton: "✓",
+      copyRequestDone: false,
+      copyRequestCodeDone: false,
+      copyResponseDone: false,
+      downloadResponseDone: false,
+      clearAllDone: false,
       isHidden: true,
       response: {
         status: "",
@@ -2277,28 +2283,28 @@ export default {
         dummy.select()
         document.execCommand("copy")
         document.body.removeChild(dummy)
-        this.$refs.copyRequest.innerHTML = this.doneButton
+        this.copyRequestDone = true
         this.$toast.info(this.$t("copied_to_clipboard"), {
           icon: "done",
         })
-        setTimeout(() => (this.$refs.copyRequest.innerHTML = this.copyButton), 1000)
+        setTimeout(() => (this.copyRequestDone = false), 1000)
       }
     },
     copyRequestCode() {
-      this.$refs.copyRequestCode.innerHTML = this.doneButton
+      this.copyRequestCodeDone = true
       this.$toast.success(this.$t("copied_to_clipboard"), {
         icon: "done",
       })
       this.$refs.generatedCode.select()
       document.execCommand("copy")
-      setTimeout(() => (this.$refs.copyRequestCode.innerHTML = this.copyButton), 1000)
+      setTimeout(() => (this.copyRequestCodeDone = false), 1000)
     },
     ToggleExpandResponse() {
       this.expandResponse = !this.expandResponse
       this.responseBodyMaxLines = this.responseBodyMaxLines == Infinity ? 16 : Infinity
     },
     copyResponse() {
-      this.$refs.copyResponse.innerHTML = this.doneButton
+      this.copyResponseDone = true
       this.$toast.success(this.$t("copied_to_clipboard"), {
         icon: "done",
       })
@@ -2312,7 +2318,7 @@ export default {
       aux.select()
       document.execCommand("copy")
       document.body.removeChild(aux)
-      setTimeout(() => (this.$refs.copyResponse.innerHTML = this.copyButton), 1000)
+      setTimeout(() => (this.copyResponseDone = false), 1000)
     },
     downloadResponse() {
       const dataToWrite = JSON.stringify(this.response.body, null, 2)
@@ -2320,17 +2326,18 @@ export default {
       const a = document.createElement("a")
       const url = URL.createObjectURL(file)
       a.href = url
-      a.download = `${this.url + this.path} [${this.method}] on ${Date()}`.replace(/\./g, "[dot]")
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-")
+      a.download = `${this.url + this.path} [${this.method}] ${stamp}`.replace(/[\\/:*?"<>|]+/g, "_")
       document.body.appendChild(a)
       a.click()
-      this.$refs.downloadResponse.innerHTML = this.doneButton
+      this.downloadResponseDone = true
       this.$toast.success(this.$t("download_started"), {
         icon: "done",
       })
       setTimeout(() => {
         document.body.removeChild(a)
         window.URL.revokeObjectURL(url)
-        this.$refs.downloadResponse.innerHTML = this.downloadButton
+        this.downloadResponseDone = false
       }, 1000)
     },
     togglePreview() {
@@ -2472,7 +2479,7 @@ export default {
     switchVisibility() {
       this.passwordFieldType = this.passwordFieldType === "password" ? "text" : "password"
     },
-    clearContent(name, { target }) {
+    clearContent(name) {
       switch (name) {
         case "auth":
           this.auth = "None"
@@ -2531,11 +2538,13 @@ export default {
           this.scope = ""
           this.files = []
       }
-      target.innerHTML = this.doneButton
+      if (name === "") {
+        this.clearAllDone = true
+        setTimeout(() => (this.clearAllDone = false), 1000)
+      }
       this.$toast.info(this.$t("cleared"), {
         icon: "clear_all",
       })
-      setTimeout(() => (target.innerHTML = "↺"), 1000)
     },
     saveRequest() {
       if (!this.checkCollections()) {
@@ -2730,7 +2739,7 @@ export default {
         this.copyRequest()
       } else if (e.key === "l" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault()
-        this.$refs.clearAll.click()
+        this.clearContent("")
       } else if (e.key === "Escape") {
         e.preventDefault()
         this.showModal = this.showTokenList = this.showTokenRequestList = this.showRequestModal = false

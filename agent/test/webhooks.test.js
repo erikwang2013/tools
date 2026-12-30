@@ -1,3 +1,4 @@
+const { waitFor } = require("./helpers/wait")
 const test = require("node:test")
 const assert = require("node:assert/strict")
 const WebSocket = require("ws")
@@ -38,7 +39,7 @@ test("receives a hook request and replies with the configured response", async (
   const response = await fetch(ready.url, { method: "POST", body: "hi" })
   assert.equal(response.status, 201)
   assert.equal(await response.text(), "ok")
-  await new Promise(resolve => setTimeout(resolve, 50))
+  await waitFor(() => events.some(event => event.type === "data"))
   const data = events.find(event => event.type === "data")
   assert.ok(data)
   assert.equal(data.payload.method, "POST")

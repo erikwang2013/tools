@@ -1,3 +1,4 @@
+const { waitFor } = require("./helpers/wait")
 const test = require("node:test")
 const assert = require("node:assert/strict")
 const coap = require("coap")
@@ -16,7 +17,7 @@ test("sends a CoAP request and receives the response", async () => {
     event => events.push(event)
   )
   session.send({ encoding: "utf8", data: "hi" })
-  await new Promise(resolve => setTimeout(resolve, 150))
+  await waitFor(() => events.some(event => event.type === "data"))
   const data = events.find(event => event.type === "data")
   assert.ok(data)
   assert.equal(Buffer.from(data.payload.data, "base64").toString(), "hi")

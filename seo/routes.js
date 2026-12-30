@@ -38,9 +38,74 @@ const ROUTES = {
   },
 }
 
+// English metadata used for every non-default locale (other languages fall back to English).
+const ROUTES_EN = {
+  "/": {
+    title: "API Request Builder & Multi-Protocol Workbench",
+    description:
+      "Free, local-first API debugging tool: REST, GraphQL, WebSocket, SSE, Socket.IO, MQTT, plus 39 protocol capabilities including TCP/UDP, SOAP, gRPC, Kafka, Modbus and OPC UA.",
+  },
+  "/realtime": {
+    title: "Realtime Debugging",
+    description:
+      "Debug WebSocket, SSE, Socket.IO and MQTT connections online with live status, messages and logs.",
+  },
+  "/protocols": {
+    title: "Protocol Lab",
+    description:
+      "38 protocol entries: HTTP family, TCP/UDP, RTSP/RTMP, gRPC, Kafka, Modbus, OPC UA and more; browser-native protocols connect directly, raw protocols run through the local Agent.",
+  },
+  "/graphql": {
+    title: "GraphQL Debugging",
+    description:
+      "Fetch the GraphQL schema, edit queries and variables, and inspect responses and field docs.",
+  },
+  "/doc": {
+    title: "Collection Docs",
+    description: "Import an All-FC collection and generate shareable API documentation.",
+  },
+  "/settings": {
+    title: "Settings",
+    description: "Configure theme, proxy, browser extensions and the local Agent.",
+  },
+  "/guide": {
+    title: "Guide",
+    description:
+      "All-FC quick start, realtime connections, Protocol Lab, local Agent and keyboard shortcuts.",
+  },
+  "/about": {
+    title: "About",
+    description: "About All-FC: project overview, references and open source acknowledgements.",
+  },
+}
+
 const GUIDE_HOWTO = {
   name: "快速开始",
   steps: ["选择请求方法，输入 URL。", "按需添加 Headers、参数、认证或请求体；集合和历史记录在右侧面板。", "点击发送（或 Ctrl/⌘ G），查看响应状态、头和耗时。"],
 }
 
-module.exports = { SITE_URL, ROUTES, GUIDE_HOWTO }
+const GUIDE_HOWTO_EN = {
+  name: "Quick start",
+  steps: [
+    "Choose the request method and enter a URL.",
+    "Add headers, params, auth or a body as needed; collections and history live in the right-hand panels.",
+    "Click Send (or Ctrl/⌘ G) and inspect the response status, headers and duration.",
+  ],
+}
+
+const getRouteSeo = (path, locale) => {
+  const table = locale && locale !== "cn" ? ROUTES_EN : ROUTES
+  return table[path] || table["/"] || ROUTES["/"]
+}
+
+const getGuideHowto = locale => (locale && locale !== "cn" ? GUIDE_HOWTO_EN : GUIDE_HOWTO)
+
+module.exports = {
+  SITE_URL,
+  ROUTES,
+  ROUTES_EN,
+  GUIDE_HOWTO,
+  GUIDE_HOWTO_EN,
+  getRouteSeo,
+  getGuideHowto,
+}

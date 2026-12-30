@@ -377,6 +377,19 @@ import { findStatusGroup } from "../../pages/index"
 const updateOnLocalStorage = (propertyName, property) =>
   window.localStorage.setItem(propertyName, JSON.stringify(property))
 
+// Pre-request scripts can hold baked environment values (tokens, passwords);
+// never persist their body in the history.
+const sanitizeHistoryEntry = entry => ({ ...entry, preRequestScript: "" })
+
+const loadHistory = () => {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem("history")) || []
+    return Array.isArray(stored) ? stored.map(sanitizeHistoryEntry) : []
+  } catch (error) {
+    return []
+  }
+}
+
 export default {
   components: {
     "pw-section": () => import("../layout/section"),
@@ -384,7 +397,7 @@ export default {
   },
   data() {
     return {
-      history: JSON.parse(window.localStorage.getItem("history")) || [],
+      history: loadHistory(),
       filterText: "",
       showFilter: false,
       isClearingHistory: false,
@@ -441,7 +454,7 @@ export default {
       })
     },
     addEntry(entry) {
-      this.history.push(entry)
+      this.history.push(sanitizeHistoryEntry(entry))
       updateOnLocalStorage("history", this.history)
     },
     enableHistoryClearing() {

@@ -1,3 +1,4 @@
+const { waitFor } = require("./helpers/wait")
 const test = require("node:test")
 const assert = require("node:assert/strict")
 const path = require("node:path")
@@ -41,7 +42,7 @@ test("runs a configured MCP stdio server", async () => {
     encoding: "utf8",
     data: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }),
   })
-  await new Promise(resolve => setTimeout(resolve, 100))
+  await waitFor(() => events.some(event => event.type === "data"))
   const data = events.find(event => event.type === "data")
   assert.ok(data)
   assert.equal(JSON.parse(data.payload.data).result.serverInfo.name, "fixture")

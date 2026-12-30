@@ -383,5 +383,7 @@
   "about_intro": "All-FC (formerly All-FC) is a free, local-first API debugging and multi-protocol workbench.",
   "about_ack_title": "Open Source Acknowledgements",
   "about_ack_intro": "All-FC is built on these open source projects and references. Thanks to their authors and maintainers:",
-  "about_license_note": "This project is licensed under the MIT License."
+  "about_license_note": "This project is licensed under the MIT License.",
+  "show_password": "Show password",
+  "hide_password": "Hide password"
 }

@@ -32,7 +32,7 @@
               <div class="flex-wrap">
                 <label for="headerList">{{ $t("header_list") }}</label>
                 <div>
-                  <button class="icon" @click="headers = []" v-tooltip.bottom="$t('clear')">
+                  <button class="icon" @click="headers = []" v-tooltip.bottom="$t('clear')" :aria-label="$t('clear')">
                     <pw-icon name="clear_all" />
                   </button>
                 </div>
@@ -84,7 +84,7 @@
                   @click="removeRequestHeader(index)"
                   v-tooltip.bottom="$t('delete')"
                   id="header"
-                >
+                 :aria-label="$t('delete')">
                   <pw-icon name="delete" />
                 </button>
               </li>
@@ -108,6 +108,7 @@
                 class="icon"
                 @click="ToggleExpandResponse"
                 ref="ToggleExpandResponse"
+                :aria-label="!expandResponse ? $t('expand_response') : $t('collapse_response')"
                 v-tooltip="{
                   content: !expandResponse ? $t('expand_response') : $t('collapse_response'),
                 }"
@@ -117,18 +118,18 @@
               <button
                 class="icon"
                 @click="downloadResponse"
-                ref="downloadResponse"
                 v-tooltip="$t('download_file')"
+                :aria-label="$t('download_file')"
               >
-                <pw-icon name="download" />
+                <pw-icon :name="downloadDone ? 'done' : 'download'" />
               </button>
               <button
                 class="icon"
-                ref="copySchemaCode"
                 @click="copySchema"
                 v-tooltip="$t('copy_schema')"
+                :aria-label="$t('copy_schema')"
               >
-                <pw-icon name="file-copy" />
+                <pw-icon :name="schemaCopied ? 'done' : 'file-copy'" />
               </button>
             </div>
           </div>
@@ -164,6 +165,7 @@
             <div>
               <button
                 @click="runQuery()"
+                :aria-label="$t('run_query')"
                 v-tooltip.bottom="`${$t('run_query')} (${getSpecialKey()}-Enter)`"
               >
                 <pw-icon name="play-arrow" />
@@ -171,14 +173,15 @@
               <button
                 class="icon"
                 @click="copyQuery"
-                ref="copyQueryButton"
                 v-tooltip="$t('copy_query')"
+                :aria-label="$t('copy_query')"
               >
-                <pw-icon name="file-copy" />
+                <pw-icon :name="queryCopied ? 'done' : 'file-copy'" />
               </button>
               <button
                 class="icon"
                 @click="doPrettifyQuery"
+                :aria-label="$t('prettify_query')"
                 v-tooltip="`${$t('prettify_query')} (${getSpecialKey()}-P)`"
               >
                 <pw-icon name="photo-filter" />
@@ -222,10 +225,10 @@
               <button
                 class="icon"
                 @click="copyResponse"
-                ref="copyResponseButton"
                 v-tooltip="$t('copy_response')"
+                :aria-label="$t('copy_response')"
               >
-                <pw-icon name="file-copy" />
+                <pw-icon :name="responseCopied ? 'done' : 'file-copy'" />
               </button>
             </div>
           </div>
@@ -411,9 +414,10 @@ export default {
       mutationFields: [],
       subscriptionFields: [],
       gqlTypes: [],
-      copyButton: "⧉",
-      downloadButton: "↓",
-      doneButton: "✓",
+      schemaCopied: false,
+      queryCopied: false,
+      responseCopied: false,
+      downloadDone: false,
       expandResponse: false,
       responseBodyMaxLines: 16,
 
@@ -509,7 +513,7 @@ export default {
       return t
     },
     copySchema() {
-      this.$refs.copySchemaCode.innerHTML = this.doneButton
+      this.schemaCopied = true
       const aux = document.createElement("textarea")
       aux.innerText = this.schema
       document.body.appendChild(aux)
@@ -519,10 +523,10 @@ export default {
       this.$toast.success(this.$t("copied_to_clipboard"), {
         icon: "done",
       })
-      setTimeout(() => (this.$refs.copySchemaCode.innerHTML = this.copyButton), 1000)
+      setTimeout(() => (this.schemaCopied = false), 1000)
     },
     copyQuery() {
-      this.$refs.copyQueryButton.innerHTML = this.doneButton
+      this.queryCopied = true
       const aux = document.createElement("textarea")
       aux.innerText = this.gqlQueryString
       document.body.appendChild(aux)
@@ -532,10 +536,10 @@ export default {
       this.$toast.success(this.$t("copied_to_clipboard"), {
         icon: "done",
       })
-      setTimeout(() => (this.$refs.copyQueryButton.innerHTML = this.copyButton), 1000)
+      setTimeout(() => (this.queryCopied = false), 1000)
     },
     copyResponse() {
-      this.$refs.copyResponseButton.innerHTML = this.doneButton
+      this.responseCopied = true
       const aux = document.createElement("textarea")
       aux.innerText = this.response
       document.body.appendChild(aux)
@@ -545,7 +549,7 @@ export default {
       this.$toast.success(this.$t("copied_to_clipboard"), {
         icon: "done",
       })
-      setTimeout(() => (this.$refs.copyResponseButton.innerHTML = this.copyButton), 1000)
+      setTimeout(() => (this.responseCopied = false), 1000)
     },
     async runQuery() {
       const startTime = Date.now()
@@ -560,7 +564,7 @@ export default {
       try {
         let headers = {}
         this.headers.forEach(header => {
-          headers[header.key] = header.value
+          if (header.key) headers[header.key] = header.value
         })
 
         let variables = JSON.parse(this.variableString || "{}")
@@ -612,7 +616,7 @@ export default {
 
         let headers = {}
         this.headers.forEach(header => {
-          headers[header.key] = header.value
+          if (header.key) headers[header.key] = header.value
         })
 
         const reqOptions = {
@@ -707,17 +711,18 @@ export default {
       const a = document.createElement("a")
       const url = URL.createObjectURL(file)
       a.href = url
-      a.download = `${this.url} on ${Date()}.graphql`.replace(/\./g, "[dot]")
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-")
+      a.download = `${this.url} ${stamp}.graphql`.replace(/[\\/:*?"<>|]+/g, "_")
       document.body.appendChild(a)
       a.click()
-      this.$refs.downloadResponse.innerHTML = this.doneButton
+      this.downloadDone = true
       this.$toast.success(this.$t("download_started"), {
         icon: "done",
       })
       setTimeout(() => {
         document.body.removeChild(a)
         window.URL.revokeObjectURL(url)
-        this.$refs.downloadResponse.innerHTML = this.downloadButton
+        this.downloadDone = false
       }, 1000)
     },
     addRequestHeader(index) {

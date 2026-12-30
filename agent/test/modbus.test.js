@@ -1,3 +1,4 @@
+const { waitFor } = require("./helpers/wait")
 const test = require("node:test")
 const assert = require("node:assert/strict")
 const net = require("node:net")
@@ -71,7 +72,7 @@ test("reads holding registers", async () => {
     event => events.push(event)
   )
   session.send()
-  await new Promise(resolve => setTimeout(resolve, 100))
+  await waitFor(() => events.some(event => event.type === "data"))
   const data = events.find(event => event.type === "data")
   assert.deepEqual(JSON.parse(data.payload.data).data, [1, 2, 3, 4])
   session.close()

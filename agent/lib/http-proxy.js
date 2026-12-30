@@ -33,17 +33,29 @@ function readBody(req) {
   return new Promise((resolve, reject) => {
     const chunks = []
     let total = 0
+    let settled = false
     req.on("data", chunk => {
+      if (settled) return
       total += chunk.length
       if (total > MAX_REQUEST_BYTES) {
+        settled = true
+        // Keep draining the request instead of destroying the socket so the
+        // 413 response still reaches the client.
         reject(Object.assign(new Error("request body too large"), { status: 413 }))
-        req.destroy()
         return
       }
       chunks.push(chunk)
     })
-    req.on("end", () => resolve(Buffer.concat(chunks, total).toString("utf8")))
-    req.on("error", reject)
+    req.on("end", () => {
+      if (settled) return
+      settled = true
+      resolve(Buffer.concat(chunks, total).toString("utf8"))
+    })
+    req.on("error", error => {
+      if (settled) return
+      settled = true
+      reject(error)
+    })
   })
 }
 
