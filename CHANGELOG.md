@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.12.1 (2026-12-30)
+
+**README corrections and CI fix**
+
+- README (EN/ZH): removed the copied upstream collaborators/contributors table and lead-developer credits; listed the repository's real maintainer and contributors; corrected statements about the proxy, add-ons, i18n branch, PWA offline support and storage; kept original Postwoman attribution only as such.
+- Renamed `functions/templating.js` to `functions/templating.mjs` so the templating unit test loads on Node 18 (fixes the failing CI unit-tests job).
+- `package.json`: corrected `author` to the fork maintainer.
+
 ## v1.12.0 (2026-12-30)
 
 **All-FC rebrand, audit fixes and About page**

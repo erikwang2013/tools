@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import parseTemplateString from "../functions/templating.js"
+import parseTemplateString from "../functions/templating.mjs"
 
 test("substitutes variable values including falsy ones", () => {
   const variables = { zero: 0, flag: false, host: "all-fc" }

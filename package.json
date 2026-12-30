@@ -1,8 +1,8 @@
 {
   "name": "all-fc",
-  "version": "1.12.0",
+  "version": "1.12.1",
   "description": "A free, fast and beautiful API request builder",
-  "author": "liyasthomas",
+  "author": "erikwang2013",
   "private": true,
   "engines": {
     "node": ">=18"

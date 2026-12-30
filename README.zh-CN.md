@@ -10,7 +10,7 @@
   </p>
   <p>
 
-  [![Website](https://img.shields.io/website?url=https%3A%2F%2Ftools.erik.xyz&logo=Postwoman&label=website)](https://tools.erik.xyz) [![GitHub release](https://img.shields.io/github/release/erikwang2013/tools/all?logo=GitHub)](https://github.com/erikwang2013/tools/releases/latest) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+  [![Website](https://img.shields.io/website?url=https%3A%2F%2Ftools.erik.xyz&label=website)](https://tools.erik.xyz) [![GitHub release](https://img.shields.io/github/release/erikwang2013/tools/all?logo=GitHub)](https://github.com/erikwang2013/tools/releases/latest) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
   </p>
   <p>
@@ -55,17 +55,14 @@
  - 强调色：绿色（默认）、黄色、粉色、红色、紫色、橙色、青色和蓝色
  - 多色标题开关
 
-_自定义主题会同步到本地会话存储_
+_自定义主题保存在本地存储中_
 
 🔥 **PWA**：可作为 [PWA](https://developers.google.com/web/progressive-web-apps) 安装到设备上。
 
 **特性：**
- - 通过 [Service Workers](https://developers.google.com/web/fundamentals/primers/service-workers) 即时加载
- - 离线支持
- - 低内存和低 CPU 占用
+ - 通过 [Service Workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API) 缓存静态资源
  - 添加到主屏幕
  - 桌面端 PWA
- - （[完整特性](https://developers.google.com/web/progressive-web-apps)）
 
 🚀 **请求**：即时获取接口响应。
 
@@ -127,7 +124,7 @@ _自定义主题会同步到本地会话存储_
  - 将响应下载为文件
  - 预览 HTML 响应
 
-⏰ **历史记录**：请求记录会同步到本地会话存储，一键即可复用。
+⏰ **历史记录**：请求记录保存在本地存储中，一键即可复用。
 
 **字段：**
  - 收藏星标
@@ -150,7 +147,7 @@ _历史记录可逐条删除或全部清空_
  - 创建任意数量的集合、文件夹和请求
  - 编辑、删除、移动、导出、导入和替换
 
-_集合会同步到本地会话存储_
+_集合保存在本地存储中_
 
 🌐 **代理**：在设置中开启代理模式，访问被屏蔽的 API。
 
@@ -160,7 +157,7 @@ _集合会同步到本地会话存储_
  - 访问非 HTTPS（`http://`）的 API
  - 使用自定义代理 URL
 
-_官方 Postwoman 代理由 Apollo Software 托管 —— **[隐私政策](https://apollosoftware.xyz/legal/postwoman)**_
+_本项目不提供公共代理服务，请在设置中填写自己的代理 URL。_
 
 📜 **前置请求脚本 β**：与请求关联、在请求发送前执行的代码片段。
 
@@ -195,9 +192,9 @@ _注意：并非所有源语言和目标语言组合都有译文_
 
 **为了让世界各地的用户获得本地化体验，你可以添加自己的翻译。**
 
-_**所有 `i18n` 贡献请仅提交到 `i18n` [分支](https://github.com/liyasthomas/postwoman/tree/i18n)！**_
+_**欢迎通过 Pull Request 向本仓库提交翻译。**_
 
-📦 **附加组件**：Postwoman 的官方附加组件。
+📦 **附加组件（原 Postwoman 项目）**：以下附加组件来自原 Postwoman 项目，并非由本分支维护。
 
  - **[Proxy β](https://github.com/postwoman-io/postwoman-proxy)** - 为 Postwoman 创建的简单代理服务器
  - **[CLI β](https://github.com/postwoman-io/postwoman-cli)** - Postwoman 的命令行方案
@@ -225,7 +222,7 @@ _附加组件由 **[Official Postwoman Organization](https://github.com/postwoma
 
 **更多内容请查看 [使用指南](https://tools.erik.xyz/guide)。**
 
-## 在线体验 🚀 [![Website](https://img.shields.io/website?url=https%3A%2F%2Ftools.erik.xyz&logo=Postwoman&label=website)](https://tools.erik.xyz)
+## 在线体验 🚀 [![Website](https://img.shields.io/website?url=https%3A%2F%2Ftools.erik.xyz&label=website)](https://tools.erik.xyz)
 
 [tools.erik.xyz](https://tools.erik.xyz)
 
@@ -248,7 +245,7 @@ _附加组件由 **[Official Postwoman Organization](https://github.com/postwoma
 
 一个轻量 WebSocket Agent，为协议实验台提供原始 TCP/UDP 套接字能力。它只监听回环地址，并用 token 校验每个连接。
 
-**本项目需要 Node 16–18**（Nuxt 2.12 的 `esm` 加载器在 Node 20+ 会失败），**Agent 包需要 Node 18**（`>=18 <19`）。两者都用 Node 18 即可：仓库的 `.nvmrc` 固定为 18，`nvm use 18` 同时覆盖应用和 Agent。
+**应用和 Agent 都请使用 Node 18**：Nuxt 2.12 的 `esm` 加载器在 Node 20+ 会失败（`package.json` 声明 `>=18`）。仓库的 `.nvmrc` 固定为 18，`nvm use 18` 即可同时覆盖应用和 Agent。
 
 ```bash
 npm --prefix agent install   # Agent 有独立依赖（ws）
@@ -291,7 +288,7 @@ Allowed origins: https://tools.erik.xyz, http://localhost:3000, http://127.0.0.1
 
 #### 或使用本地开发环境：
 
-本项目需要 **Node 16–18**（Nuxt 2.12 的 `esm` 加载器在 Node 20+ 会崩溃）。仓库的 `.npmrc` 已为 Node 18 上的 webpack 4 设置 `--openssl-legacy-provider`。
+请使用 **Node 18**（Nuxt 2.12 的 `esm` 加载器在 Node 20+ 会崩溃；`engines` 声明 `>=18`）。仓库的 `.npmrc` 已为 Node 18 上的 webpack 4 设置 `--openssl-legacy-provider`。
 
 1. 使用 git [克隆本仓库](https://help.github.com/en/articles/cloning-a-repository)。
 2. 在克隆的目录（通常是 `all-fc`）中运行 `npm ci` 安装依赖。
@@ -319,7 +316,7 @@ docker run -p 3000:80 all-fc:latest
 ## 发布 🏷️
 
 1. 使用 git [克隆本仓库](https://help.github.com/en/articles/cloning-a-repository)。
-2. 用 `npm ci` 安装依赖（Node 16–18）。
+2. 用 `npm ci` 安装依赖（Node 18）。
 3. 用 `npm run generate` 构建静态文件。
 4. 构建产物位于 `./dist`。
 
@@ -337,60 +334,17 @@ docker run -p 3000:80 all-fc:latest
 
 ## 作者 🔮
 
-### 主要开发者
+### 维护者
 
-* **[Liyas Thomas](https://github.com/liyasthomas)** - *作者*
-* **[John Harker](https://github.com/NBTX)** - *主要开发者*
-* **[Andrew Bastin](https://github.com/andrewbastin)** - *主要开发者*
-* **[James George](https://github.com/jamesgeorge007)** - *主要维护者*
-* **[Caneco](https://twitter.com/caneco)** - *Logo 与横幅设计*
+* **[erikwang2013](https://github.com/erikwang2013)** - *All-FC 维护者*
 
-### 测试与调试
+All-FC 基于 [Postwoman](https://github.com/liyasthomas/postwoman)（作者 [Liyas Thomas](https://github.com/liyasthomas) 及其[贡献者](https://github.com/liyasthomas/postwoman/graphs/contributors)）修改而来，原项目的署名归原作者与贡献者所有。
 
-* （[贡献者](https://github.com/erikwang2013/tools/graphs/contributors)）
+## 贡献者
 
-### 协作者 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-13-orange.svg?style=flat-square)](#contributors-)
-<!-- ALL-CONTRIBUTORS-BADGE:END -->
+欢迎向本仓库提交贡献。[[参与贡献](CONTRIBUTING.md)]
 
-<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
-<table>
-  <tr>
-    <td align="center"><a href="https://liyasthomas.web.app"><img src="https://avatars1.githubusercontent.com/u/10395817?v=4" width="100px;" alt=""/><br /><sub><b>Liyas Thomas</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=liyasthomas" title="Code">💻</a> <a href="#design-liyasthomas" title="Design">🎨</a></td>
-    <td align="center"><a href="https://github.com/NBTX"><img src="https://avatars3.githubusercontent.com/u/43181178?v=4" width="100px;" alt=""/><br /><sub><b>John Harker</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=NBTX" title="Code">💻</a> <a href="#design-NBTX" title="Design">🎨</a></td>
-    <td align="center"><a href="https://nicholaslaroux.com"><img src="https://avatars0.githubusercontent.com/u/1557529?v=4" width="100px;" alt=""/><br /><sub><b>Nicholas La Roux</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=larouxn" title="Code">💻</a></td>
-    <td align="center"><a href="https://github.com/yubathom"><img src="https://avatars3.githubusercontent.com/u/4117768?v=4" width="100px;" alt=""/><br /><sub><b>Thomas Yuba</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=yubathom" title="Code">💻</a></td>
-    <td align="center"><a href="http://www.linkedin.com/in/nickpalenchar"><img src="https://avatars1.githubusercontent.com/u/7539781?v=4" width="100px;" alt=""/><br /><sub><b>Nick Palenchar</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=nickpalenchar" title="Code">💻</a></td>
-    <td align="center"><a href="https://github.com/AndrewBastin"><img src="https://avatars2.githubusercontent.com/u/9131943?v=4" width="100px;" alt=""/><br /><sub><b>Andrew Bastin</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=AndrewBastin" title="Code">💻</a></td>
-    <td align="center"><a href="https://github.com/vlad0337187"><img src="https://avatars1.githubusercontent.com/u/12682937?v=4" width="100px;" alt=""/><br /><sub><b>Vladislav</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=vlad0337187" title="Code">💻</a></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://github.com/izerozlu"><img src="https://avatars3.githubusercontent.com/u/17386157?v=4" width="100px;" alt=""/><br /><sub><b>izerozlu</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=izerozlu" title="Code">💻</a></td>
-    <td align="center"><a href="https://github.com/JacobAnavisca"><img src="https://avatars2.githubusercontent.com/u/21232366?v=4" width="100px;" alt=""/><br /><sub><b>Jacob Anavisca</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=JacobAnavisca" title="Code">💻</a></td>
-    <td align="center"><a href="http://nityanandagohain.github.io"><img src="https://avatars3.githubusercontent.com/u/26831659?v=4" width="100px;" alt=""/><br /><sub><b>Nityananda Gohain</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=nityanandagohain" title="Code">💻</a></td>
-    <td align="center"><a href="https://github.com/hosseinnedaee"><img src="https://avatars2.githubusercontent.com/u/42691357?v=4" width="100px;" alt=""/><br /><sub><b>Hossein Nedaee</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=hosseinnedaee" title="Code">💻</a></td>
-    <td align="center"><a href="https://ghuser.io/jamesgeorge007"><img src="https://avatars2.githubusercontent.com/u/25279263?v=4" width="100px;" alt=""/><br /><sub><b>James George</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=jamesgeorge007" title="Code">💻</a></td>
-    <td align="center"><a href="https://dmitryyankowski.com"><img src="https://avatars0.githubusercontent.com/u/20114263?v=4" width="100px;" alt=""/><br /><sub><b>Dmitry Yankowski</b></sub></a><br /><a href="https://github.com/liyasthomas/postwoman/commits?author=dmitryyankowski" title="Code">💻</a></td>
-  </tr>
-</table>
-
-<!-- markdownlint-enable -->
-<!-- prettier-ignore-end -->
-<!-- ALL-CONTRIBUTORS-LIST:END -->
-
-查看参与本项目的[贡献者列表](https://github.com/liyasthomas/postwoman/graphs/contributors)。
-
-### 致谢
-
-* [dev.to 👩‍💻👨‍💻](https://dev.to)
-
-### 代码贡献者
-
-本项目离不开所有贡献者。[[参与贡献](CONTRIBUTING.md)]。
-
-<a href="https://github.com/erikwang2013/tools/graphs/contributors">GitHub 上的贡献者</a>
+查看本仓库的 [GitHub 贡献者](https://github.com/erikwang2013/tools/graphs/contributors)。
 
 ## 许可证 📄
 
@@ -398,7 +352,7 @@ docker run -p 3000:80 all-fc:latest
 
 ## 致谢 🙏
 
-* 原始 Postwoman 项目：[Liyas Thomas](https://github.com/liyasthomas)
+* 原始 Postwoman 项目：[Liyas Thomas](https://github.com/liyasthomas) 及其[贡献者](https://github.com/liyasthomas/postwoman/graphs/contributors)
 * 感谢所有代码被参考或使用的作者
 * 灵感来源：
   * [Dribbble](https://dribbble.com)
@@ -412,31 +366,28 @@ docker run -p 3000:80 all-fc:latest
 </tr>
 <tbody>
 <tr>
-<td align="center" width="200px"><a href="https://tools.erik.xyz"><br/><img src="https://img.shields.io/badge/Tested_on-Postwoman-202124?logo=Postwoman"/></a><br/><sub>Default<sub></td>
-<td><code>[![Postwoman](https://img.shields.io/badge/Tested_on-Postwoman-202124?logo=Postwoman)](https://tools.erik.xyz)</code></td>
+<td align="center" width="200px"><a href="https://tools.erik.xyz"><br/><img src="https://img.shields.io/badge/Tested_on-All--FC-202124"/></a><br/><sub>Default<sub></td>
+<td><code>[![All-FC](https://img.shields.io/badge/Tested_on-All--FC-202124)](https://tools.erik.xyz)</code></td>
 </tr>
 <tr>
-<td align="center" width="200px"><a href="https://tools.erik.xyz"><br/><img src="https://img.shields.io/badge/Tested_on-Postwoman-success?logo=Postwoman"/></a><br/><sub>Success<sub></td>
-<td><code>[![Postwoman](https://img.shields.io/badge/Tested_on-Postwoman-success?logo=Postwoman)](https://tools.erik.xyz)</code></td>
+<td align="center" width="200px"><a href="https://tools.erik.xyz"><br/><img src="https://img.shields.io/badge/Tested_on-All--FC-success"/></a><br/><sub>Success<sub></td>
+<td><code>[![All-FC](https://img.shields.io/badge/Tested_on-All--FC-success)](https://tools.erik.xyz)</code></td>
 </tr>
 <tr>
-<td align="center" width="200px"><a href="https://tools.erik.xyz"><br/><img src="https://img.shields.io/badge/Tested_on-Postwoman-critical?logo=Postwoman"/></a><br/><sub>Critical<sub></td>
-<td><code>[![Postwoman](https://img.shields.io/badge/Tested_on-Postwoman-critical?logo=Postwoman)](https://tools.erik.xyz)</code></td>
+<td align="center" width="200px"><a href="https://tools.erik.xyz"><br/><img src="https://img.shields.io/badge/Tested_on-All--FC-critical"/></a><br/><sub>Critical<sub></td>
+<td><code>[![All-FC](https://img.shields.io/badge/Tested_on-All--FC-critical)](https://tools.erik.xyz)</code></td>
 </tr>
 <tr>
-<td align="center" width="200px"><a href="https://tools.erik.xyz"><br/><img src="https://img.shields.io/badge/Tested_on-Postwoman-blueviolet?logo=Postwoman"/></a><br/><sub>Custom<sub></td>
-<td><code>[![Postwoman](https://img.shields.io/badge/Tested_on-Postwoman-blueviolet?logo=Postwoman)](https://tools.erik.xyz)</code></td>
+<td align="center" width="200px"><a href="https://tools.erik.xyz"><br/><img src="https://img.shields.io/badge/Tested_on-All--FC-blueviolet"/></a><br/><sub>Custom<sub></td>
+<td><code>[![All-FC](https://img.shields.io/badge/Tested_on-All--FC-blueviolet)](https://tools.erik.xyz)</code></td>
 </tr>
 <tr>
-<td align="center" width="200px"><a href="https://tools.erik.xyz"><br/><img src="https://img.shields.io/badge/your_text-Postwoman-hex_color_code?logo=Postwoman"/></a><br/><sub>Customize<sub></td>
-<td><code>[![Postwoman](https://img.shields.io/badge/your_text-Postwoman-hex_color_code?logo=Postwoman)](https://tools.erik.xyz)</code></td>
+<td align="center" width="200px"><a href="https://tools.erik.xyz"><br/><img src="https://img.shields.io/badge/your_text-All--FC-hex_color_code"/></a><br/><sub>Customize<sub></td>
+<td><code>[![All-FC](https://img.shields.io/badge/your_text-All--FC-hex_color_code)](https://tools.erik.xyz)</code></td>
 </tr>
 </tbody>
 </table>
 
 <div align="center">
-  <br>
-  <a href="https://tools.erik.xyz"><img src="https://raw.githubusercontent.com/liyasthomas/templates/master/assets/logo.gif" alt="Postwoman.io" width="200"></a>
-  <br>
   <h3>Happy Coding ❤︎</h3>
 </div>
