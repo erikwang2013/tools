@@ -5,19 +5,14 @@
       <h1>{{ $t("guide_title") }}</h1>
       <p>{{ $t("guide_lead") }}</p>
       <div class="hero-actions">
-        <nuxt-link class="guide-button primary" :to="localePath('index')">
+        <nuxt-link class="guide-button primary" to="/">
           <pw-icon name="send" />
           <span>{{ $t("guide_start") }}</span>
         </nuxt-link>
-        <a
-          class="guide-button ghost"
-          href="https://github.com/erikwang2013/tools/tree/master"
-          target="_blank"
-          rel="noopener"
-        >
+        <nuxt-link class="guide-button ghost" to="/docs/protocol-lab">
           <pw-icon name="file" />
-          <span>{{ $t("guide_readme") }}</span>
-        </a>
+          <span>{{ $t("guide_protocol_docs") }}</span>
+        </nuxt-link>
       </div>
     </section>
 
@@ -43,7 +38,7 @@
       <article class="guide-card">
         <h2><pw-icon name="realtime" />{{ $t("guide_realtime") }}</h2>
         <p>{{ $t("guide_realtime_body") }}</p>
-        <nuxt-link class="card-link" :to="localePath('realtime')">
+        <nuxt-link class="card-link" to="/realtime">
           {{ $t("guide_open_realtime") }}
           <pw-icon name="arrow-right" />
         </nuxt-link>
@@ -52,7 +47,7 @@
       <article class="guide-card">
         <h2><pw-icon name="protocols" />{{ $t("guide_protocols") }}</h2>
         <p>{{ $t("guide_protocols_body") }}</p>
-        <nuxt-link class="card-link" :to="localePath('protocols')">
+        <nuxt-link class="card-link" to="/protocols">
           {{ $t("guide_open_protocols") }}
           <pw-icon name="arrow-right" />
         </nuxt-link>
@@ -61,44 +56,85 @@
       <article class="guide-card">
         <h2><pw-icon name="terminal" />{{ $t("guide_agent") }}</h2>
         <p>{{ $t("guide_agent_body") }}</p>
-        <code class="guide-code">npm --prefix agent install &amp;&amp; npm run agent</code>
+        <nuxt-link class="card-link" to="/docs/agent">
+          {{ $t("guide_agent_download") }}
+          <pw-icon name="arrow-right" />
+        </nuxt-link>
+      </article>
+
+      <article class="guide-card">
+        <h2><pw-icon name="protocols" />{{ $t("guide_protocol_tutorial_title") }}</h2>
+        <ol class="guide-steps">
+          <li>
+            <span class="step-number">1</span>
+            <p>{{ $t("guide_protocol_t1") }}</p>
+          </li>
+          <li>
+            <span class="step-number">2</span>
+            <p>{{ $t("guide_protocol_t2") }}</p>
+          </li>
+          <li>
+            <span class="step-number">3</span>
+            <p>{{ $t("guide_protocol_t3") }}</p>
+          </li>
+          <li>
+            <span class="step-number">4</span>
+            <p>{{ $t("guide_protocol_t4") }}</p>
+          </li>
+        </ol>
+        <nuxt-link class="card-link" to="/protocols">
+          {{ $t("guide_open_protocols") }}
+          <pw-icon name="arrow-right" />
+        </nuxt-link>
+      </article>
+
+      <article class="guide-card">
+        <h2><pw-icon name="folder" />{{ $t("guide_collections_title") }}</h2>
+        <p>{{ $t("guide_collections_body") }}</p>
+        <nuxt-link class="card-link" to="/doc">
+          {{ $t("documentation") }}
+          <pw-icon name="arrow-right" />
+        </nuxt-link>
+      </article>
+
+      <article class="guide-card">
+        <h2><pw-icon name="translate" />{{ $t("guide_language_title") }}</h2>
+        <p>{{ $t("guide_language_body") }}</p>
       </article>
     </section>
 
     <section class="guide-reference">
       <h2>{{ $t("guide_reference") }}</h2>
       <div class="link-grid">
-        <a
-          class="link-card"
-          href="https://github.com/erikwang2013/tools/tree/master"
-          target="_blank"
-          rel="noopener"
-        >
-          <pw-icon name="file" />
-          <span>
-            <strong>{{ $t("guide_readme") }}</strong>
-            <small>{{ $t("guide_readme_desc") }}</small>
-          </span>
-          <pw-icon name="external" />
-        </a>
-        <a
-          class="link-card"
-          href="https://github.com/erikwang2013/tools/blob/master/docs/protocol-lab.md"
-          target="_blank"
-          rel="noopener"
-        >
+        <nuxt-link class="link-card" to="/docs/protocol-lab">
           <pw-icon name="protocols" />
           <span>
             <strong>{{ $t("guide_protocol_docs") }}</strong>
             <small>{{ $t("guide_protocol_docs_desc") }}</small>
           </span>
-          <pw-icon name="external" />
-        </a>
-        <nuxt-link class="link-card" :to="localePath('doc')">
+          <pw-icon name="arrow-right" />
+        </nuxt-link>
+        <nuxt-link class="link-card" to="/docs/agent">
+          <pw-icon name="terminal" />
+          <span>
+            <strong>{{ $t("guide_agent_docs") }}</strong>
+            <small>{{ $t("guide_agent_docs_desc") }}</small>
+          </span>
+          <pw-icon name="arrow-right" />
+        </nuxt-link>
+        <nuxt-link class="link-card" to="/doc">
           <pw-icon name="book" />
           <span>
             <strong>{{ $t("documentation") }}</strong>
             <small>{{ $t("guide_doc_desc") }}</small>
+          </span>
+          <pw-icon name="arrow-right" />
+        </nuxt-link>
+        <nuxt-link class="link-card" to="/about">
+          <pw-icon name="info" />
+          <span>
+            <strong>{{ $t("about") }}</strong>
+            <small>{{ $t("guide_about_desc") }}</small>
           </span>
           <pw-icon name="arrow-right" />
         </nuxt-link>

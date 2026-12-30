@@ -90,7 +90,7 @@
                 {{ settings.PROXY_ENABLED ? $t("enabled") : $t("disabled") }}
               </pw-toggle>
             </span>
-            <nuxt-link :to="localePath('guide')" v-tooltip="$t('guide')">
+            <nuxt-link to="/guide" v-tooltip="$t('guide')">
               <button class="icon" :aria-label="$t('guide')">
                 <pw-icon name="help" />
               </button>

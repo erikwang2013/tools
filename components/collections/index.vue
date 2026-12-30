@@ -77,7 +77,7 @@ TODO:
         </li>
       </ul>
     </virtual-list>
-    <nuxt-link :to="localePath('doc')" :aria-label="$t('documentation')">
+    <nuxt-link to="/doc" :aria-label="$t('documentation')">
       <button class="icon">
         <pw-icon name="books" />
         <span>{{ $t("generate_docs") }}</span>

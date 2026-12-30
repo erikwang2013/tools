@@ -7,10 +7,24 @@ protocol-specific code.
 
 The registry ships 38 entries covering HTTP family, browser realtime, raw transports, RPC/messaging
 and IoT/industrial protocols, plus the WebSocket binary-frame mode on the existing Realtime page
-(39 capabilities in total). Protocols that need raw sockets run through the local agent described in
-[agent/README.md](../agent/README.md), whose control plane is loopback-only; nothing is proxied by
-the website. Browser-native entries (HLS, WebRTC, STOMP/XMPP/SIP, A2A, MCP remote) load their client
-libraries on demand.
+(39 capabilities in total). 14 entries connect directly from the browser (HTTP family including
+HTTP/2 and HTTP/3, HLS, WebRTC, STOMP/XMPP/SIP over WebSocket, A2A, MCP remote). The other 24 raw
+protocols run through the local agent (see [agent/README.md](../agent/README.md) and the in-app
+[Local Agent docs](https://tools.erik.xyz/docs/agent)), whose control plane is loopback-only; nothing
+is proxied by the website. Browser-native entries load their client libraries on demand.
+
+The same content is available inside the app at
+[Protocol Lab docs](https://tools.erik.xyz/docs/protocol-lab), including a quick tutorial and the
+agent download for Windows, macOS, Linux and HarmonyOS.
+
+## Quick tutorial
+
+1. Open `/protocols` and select a protocol on the left.
+2. Fill in the URL or host/port and any protocol-specific fields.
+3. Browser-direct protocols send immediately with **Send**; session protocols use **Connect → Send →
+   Close**. For raw protocols, download and start the local Agent first (the page shows a hint when
+   the Agent is required), paste its token in Settings → Local Agent, then connect the session.
+4. Watch traffic and errors in the log panel; each protocol keeps the latest 2000 entries.
 
 ## Protocols
 
@@ -56,10 +70,10 @@ work; run the benchmark on the target machine when checking the budget.
 | Group | Entries | Transport | Notes / subset |
 | --- | --- | --- | --- |
 | HTTP | SOAP, JSON-RPC, XML-RPC, OData, HTTP Binary Body | Browser HTTP pipeline | Reuses the existing proxy/extension settings. Binary responses are only byte-accurate on the direct path; the UI explains when a proxy returned text. |
-| HTTP | HTTP/2, HTTP/3 | Agent | HTTP/2 uses Node `http2` (h2/h2c). HTTP/3 reports `UNSUPPORTED` unless an optional QUIC runtime is installed; browsers negotiate HTTP/3 automatically. |
+| HTTP | HTTP/2, HTTP/3 | Browser HTTP pipeline | Direct browser fetch negotiates HTTP/2 or HTTP/3 automatically over HTTPS (h2c and forcing a version are not possible in the browser; CORS and self-signed certificates apply). When CORS blocks the request, connect the local Agent and use "Retry via Agent". |
 | Browser Realtime | HLS, WebRTC DataChannel | Browser | HLS logs manifests/fragments and plays in the page. WebRTC offers loopback and manual SDP modes; TURN and media codecs are out of scope. |
 | Browser Realtime | STOMP (WS), XMPP (WS), SIP (WS) | Browser or Agent WS bridge | Can fall back to the agent's one-time local bridge when CORS/Origin blocks the target. STOMP transactions, XMPP MUC and SIP media/INVITE are not implemented. |
-| Agent | Webhooks, A2A, MCP | Agent / Browser | Webhooks allocate a random `/hook/<secret>` URL. A2A does card discovery + `message/send`. MCP supports remote Streamable HTTP/SSE and agent-configured stdio servers. |
+| Agent | Webhooks, A2A, MCP | Agent / Browser | Webhooks (Agent) allocate a random `/hook/<secret>` URL. A2A and MCP remote run directly from the browser over HTTP (optional "via Agent" checkbox); MCP stdio runs through the Agent. |
 | Raw & Streaming | Raw Socket, Unix Domain Socket, RTSP, RTMP, RTP, RTCP, ISO 8583 | Agent | Raw socket reuses TCP/UDP. RTSP supports OPTIONS/DESCRIBE/SETUP/PLAY/PAUSE/TEARDOWN with Digest auth. RTMP is a command/chunk subset (no media codecs). RTP/RTCP parse headers and reports. ISO 8583 uses a fixed 1987 field subset (2, 3, 4, 7, 11, 12, 13, 32, 37, 39, 41, 42, 49, 55). Unix sockets are path-based only (no Windows named pipes). |
 | RPC & Messaging | gRPC, Dubbo, Thrift, Hessian, AMQP, Kafka, STOMP (TCP) | Agent | gRPC supports unary + server streaming (no reflection). Dubbo is 2.x Hessian2 unary. Thrift uses a minimal IDL parser and TBinaryProtocol. Hessian uses the agent-side Hessian2 convention. AMQP/Kafka need a reachable broker; Kafka does not auto-reconnect. STOMP-TCP implements the frame subset. |
 | IoT / Industrial | CoAP, LwM2M, OPC UA, Modbus TCP, DNP3, IEC 60870-5-104, BACnet/IP | Agent | CoAP is `coap://` only (no DTLS) and supports Observe. LwM2M covers register/read/write/observe with text payloads. OPC UA uses SecurityPolicy None plus optional username/password. Modbus validates unit/address/quantity and supports guarded polling. DNP3 covers integrity/class reads and a CROB point operate. IEC 104 covers STARTDT, interrogation and single-point reads. BACnet/IP covers Who-Is, ReadProperty and numeric WriteProperty. Real-hardware behaviour is not part of automated tests. |
@@ -214,7 +228,7 @@ check.
 
 The agent's control plane only listens on `127.0.0.1`, requires the per-start token and an
 exact-match Origin, and never accepts file paths or commands from the page. The only exception to the
-loopback bind is the UDP data socket for a non-loopback target, described above. Phase 0 ships no MCP
-protocol or UI selector. The agent already reads MCP stdio server definitions from `agent/config.json` (git-ignored; copy
-`agent/config.example.json`); when MCP support lands, those servers will only be startable from that
-file, and the page will not be able to add or modify entries.
+loopback bind is the UDP data socket for a non-loopback target, described above. MCP stdio servers
+are read from `agent/config.json` (or `--config`; copy `agent/config.example.json`) and can only be
+selected by name from the page — commands, args and environment remain in that file. Remote MCP and
+A2A do not need the agent config and run from the browser.

@@ -1,6 +1,6 @@
 <template>
   <aside class="nav-first">
-    <nuxt-link class="brand" :to="localePath('index')" :aria-label="$t('home')">
+    <nuxt-link class="brand" to="/" :aria-label="$t('home')">
       <logo class="brand-mark" />
       <span class="brand-name">all-fc</span>
     </nuxt-link>
@@ -9,7 +9,7 @@
       <div class="nav-section">{{ $t("workspace") }}</div>
       <nav class="primary-nav">
         <nuxt-link
-          :to="localePath('index')"
+          to="/"
           :class="linkActive('/')"
           :aria-label="$t('request')"
         >
@@ -17,7 +17,7 @@
           <span>{{ $t("request") }}</span>
         </nuxt-link>
         <nuxt-link
-          :to="localePath('realtime')"
+          to="/realtime"
           :class="linkActive('/realtime')"
           :aria-label="$t('realtime')"
         >
@@ -25,7 +25,7 @@
           <span>{{ $t("realtime") }}</span>
         </nuxt-link>
         <nuxt-link
-          :to="localePath('protocols')"
+          to="/protocols"
           :class="linkActive('/protocols')"
           :aria-label="$t('protocols')"
         >
@@ -33,7 +33,7 @@
           <span>{{ $t("protocols") }}</span>
         </nuxt-link>
         <nuxt-link
-          :to="localePath('graphql')"
+          to="/graphql"
           :class="linkActive('/graphql')"
           :aria-label="$t('graphql')"
         >
@@ -45,7 +45,7 @@
       <div class="nav-section">{{ $t("reference") }}</div>
       <nav class="primary-nav">
         <nuxt-link
-          :to="localePath('guide')"
+          to="/guide"
           :class="linkActive('/guide')"
           :aria-label="$t('guide')"
         >
@@ -53,7 +53,23 @@
           <span>{{ $t("guide") }}</span>
         </nuxt-link>
         <nuxt-link
-          :to="localePath('doc')"
+          to="/docs/protocol-lab"
+          :class="linkActive('/docs/protocol-lab')"
+          :aria-label="$t('guide_protocol_docs')"
+        >
+          <pw-icon name="protocols" />
+          <span>{{ $t("guide_protocol_docs") }}</span>
+        </nuxt-link>
+        <nuxt-link
+          to="/docs/agent"
+          :class="linkActive('/docs/agent')"
+          :aria-label="$t('guide_agent_docs')"
+        >
+          <pw-icon name="terminal" />
+          <span>{{ $t("guide_agent_docs") }}</span>
+        </nuxt-link>
+        <nuxt-link
+          to="/doc"
           :class="linkActive('/doc')"
           :aria-label="$t('documentation')"
         >
@@ -61,7 +77,7 @@
           <span>{{ $t("documentation") }}</span>
         </nuxt-link>
         <nuxt-link
-          :to="localePath('settings')"
+          to="/settings"
           :class="linkActive('/settings')"
           :aria-label="$t('settings')"
         >
@@ -69,7 +85,7 @@
           <span>{{ $t("settings") }}</span>
         </nuxt-link>
         <nuxt-link
-          :to="localePath('about')"
+          to="/about"
           :class="linkActive('/about')"
           :aria-label="$t('about')"
         >

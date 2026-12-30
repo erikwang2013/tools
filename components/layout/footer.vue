@@ -38,11 +38,9 @@
           </button>
           <template slot="popover">
             <div v-for="locale in availableLocales" :key="locale.code">
-              <nuxt-link :to="switchLocalePath(locale.code)">
-                <button class="icon" v-close-popover>
-                  {{ locale.name }}
-                </button>
-              </nuxt-link>
+              <button class="icon" v-close-popover @click="setLocale(locale.code)">
+                {{ locale.name }}
+              </button>
             </div>
           </template>
         </v-popover>
@@ -257,6 +255,10 @@ export default {
   },
 
   methods: {
+    setLocale(code) {
+      this.$i18n.setLocale(code)
+    },
+
     loadBusuanzi() {
       if (document.getElementById("busuanzi-script")) return
       const script = document.createElement("script")

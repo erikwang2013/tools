@@ -2,14 +2,14 @@
   <header class="header">
     <div class="flex-wrap">
       <span class="header-left">
-        <nuxt-link class="mobile-brand" :to="localePath('index')" :aria-label="$t('home')">
+        <nuxt-link class="mobile-brand" to="/" :aria-label="$t('home')">
           <logo class="brand-mark" />
         </nuxt-link>
         <span class="page-title">{{ pageTitle }}</span>
       </span>
 
       <span class="header-actions">
-        <nuxt-link v-if="!isGuidePage" class="header-guide desktop-only" :to="localePath('guide')">
+        <nuxt-link v-if="!isGuidePage" class="header-guide desktop-only" to="/guide">
           <pw-icon name="book-open" />
           <span>{{ $t("guide") }}</span>
         </nuxt-link>
@@ -260,10 +260,7 @@ export default {
 
   computed: {
     pageTitle() {
-      const locales = this.$i18n.locales.map(locale => locale.code)
-      const parts = this.$route.path.replace(/\/+$/, "").split("/").filter(Boolean)
-      if (parts.length && locales.includes(parts[0])) parts.shift()
-      const path = parts.length ? `/${parts.join("/")}` : "/"
+      const path = this.$route.path.replace(/\/+$/, "") || "/"
       return this.$t(TITLES[path] || "request")
     },
     isGuidePage() {

@@ -22,7 +22,7 @@
 
 ---
 
-**文档：_[使用指南](https://tools.erik.xyz/guide)、[协议实验台](docs/protocol-lab.md)、[本地 Agent](agent/README.md)_**
+**文档：_[使用指南](https://tools.erik.xyz/guide)、[协议实验台文档](https://tools.erik.xyz/docs/protocol-lab)、[本地 Agent 文档与下载](https://tools.erik.xyz/docs/agent)、[关于](https://tools.erik.xyz/about)_**
 
 <div align="center">
   <br>
@@ -182,15 +182,13 @@ _使用前置请求脚本的请求会在历史记录中标识_
  - 复制请求链接 <kbd>Ctrl</kbd> + <kbd>K</kbd>
  - 重置请求 <kbd>Ctrl</kbd> + <kbd>L</kbd>
 
-🌎 **国际化（i18n）β**：用你自己的语言使用本应用。
+🌎 **国际化（i18n）β**：在**简体中文**与**English**之间即时切换。
 
  1. 滚动到页面底部
  2. 点击“选择语言”图标按钮
- 3. 从菜单中选择你的语言
+ 3. 从菜单中选择语言；界面文字、标题和 `<html lang>` 会立即更新，选择结果保存在本地存储中
 
-_注意：并非所有源语言和目标语言组合都有译文_
-
-**为了让世界各地的用户获得本地化体验，你可以添加自己的翻译。**
+_翻译文件位于 `lang/zh-CN.json` 和 `lang/en-US.json`，缺失的词条会回退为英文。_
 
 _**欢迎通过 Pull Request 向本仓库提交翻译。**_
 
@@ -235,15 +233,33 @@ _附加组件由 **[Official Postwoman Organization](https://github.com/postwoma
 
 完成！
 
+## 文档 📚
+
+所有指南和参考页面都在站内，无需跳转外部文档：
+
+- [使用指南](https://tools.erik.xyz/guide) — 快速开始、实时调试、协议实验台教程、本地 Agent、集合与快捷键
+- [协议实验台文档](https://tools.erik.xyz/docs/protocol-lab) — 协议分组、浏览器直连与 Agent 说明、字段与子集限制
+- [本地 Agent 文档与下载](https://tools.erik.xyz/docs/agent) — Windows / macOS / Linux / 鸿蒙 一键启动脚本与常见问题
+- [关于](https://tools.erik.xyz/about) — 项目介绍、参考资料与开源致谢
+
 ## 协议实验台 🧪
 
 `/protocols` 下的协议实验台是面向非 HTTP 协议的通用工作台，内置完整目录：HTTP 家族（SOAP、JSON-RPC、XML-RPC、OData、HTTP 二进制、HTTP/2、HTTP/3）、浏览器实时协议（HLS、WebRTC、STOMP/XMPP/SIP）、原始传输（TCP、UDP、原始套接字、Unix 套接字、RTSP、RTMP、RTP/RTCP、ISO 8583）、RPC 与消息（gRPC、Dubbo、Thrift、Hessian、AMQP、Kafka、STOMP-TCP）以及 IoT/工业协议（CoAP、LwM2M、OPC UA、Modbus、DNP3、IEC 104、BACnet/IP）。
 
-浏览器无法直接打开的协议通过下方的本地 Agent 运行。字段说明、子集限制、接收编码、载荷模式及手动测试清单见 [docs/protocol-lab.md](docs/protocol-lab.md)。Agent 的本地 CPU 处理预算为 p99 < 10 ms（`npm run bench:agent`）；墙钟时间单独报告，不含外部网络/Broker/设备耗时。
+其中 14 个协议由浏览器直接连接：HTTP 家族（含 HTTP/2、HTTP/3，由浏览器在 HTTPS 下自动协商；受 CORS 限制）、HLS、WebRTC、STOMP/XMPP/SIP over WebSocket、远程 MCP/A2A。其余 24 个原始协议（TCP/UDP、原始套接字、RTSP/RTMP/RTP/RTCP、ISO 8583、gRPC、Dubbo、Thrift、Hessian、AMQP、Kafka、STOMP-TCP、CoAP、LwM2M、OPC UA、Modbus、DNP3、IEC 104、BACnet/IP、Webhooks、MCP stdio）通过下方的本地 Agent 运行，因为浏览器无法打开原始 TCP/UDP 套接字。完整教程、字段说明与限制见站内[协议实验台文档](https://tools.erik.xyz/docs/protocol-lab)（仓库内同步维护 [docs/protocol-lab.md](docs/protocol-lab.md)）。Agent 的本地 CPU 处理预算为 p99 < 10 ms（`npm run bench:agent`）；墙钟时间单独报告，不含外部网络/Broker/设备耗时。
 
 ## 本地 Agent 🤖
 
 一个轻量 WebSocket Agent，为协议实验台提供原始 TCP/UDP 套接字能力。它只监听回环地址，并用 token 校验每个连接。
+
+### 下载与一键启动（Windows / macOS / Linux / 鸿蒙）
+
+1. 下载 [`all-fc-agent.zip`](https://tools.erik.xyz/downloads/all-fc-agent.zip) —— 站点构建时会生成到 `static/downloads/`（也可自行运行 `npm run build:agent-package`）。
+2. 解压后按系统运行对应脚本：`start-windows.bat`（双击）、`start-macos.command`（双击，或 `bash start-macos.command`）、`start-linux.sh`（`bash start-linux.sh`）、`start-harmony.sh`（在提供 Node.js 18+ 的鸿蒙终端环境中执行 `sh start-harmony.sh`）。
+3. 首次运行会自动安装依赖（`npm ci --omit=dev`）；需要 Node.js 18+。
+4. 把终端打印的 token 粘贴到 **设置 → 本地 Agent**，点击 **连接**。
+
+详细步骤、安全说明与常见问题见[本地 Agent 文档](https://tools.erik.xyz/docs/agent)。
 
 **应用和 Agent 都请使用 Node 18**：Nuxt 2.12 的 `esm` 加载器在 Node 20+ 会失败（`package.json` 声明 `>=18`）。仓库的 `.nvmrc` 固定为 18，`nvm use 18` 即可同时覆盖应用和 Agent。
 
@@ -269,7 +285,7 @@ Allowed origins: https://tools.erik.xyz, http://localhost:3000, http://127.0.0.1
 - Agent 的控制面（HTTP/WebSocket）只绑定 `127.0.0.1`；`--host` 不接受其他值。UDP 会话的数据套接字对回环目标绑定 `127.0.0.1`，对局域网目标绑定通配地址（`0.0.0.0`），这样才能收到对方回复。
 - 每个 WebSocket 升级请求的 Origin 都必须精确匹配白名单（`https://tools.erik.xyz`、`http://localhost:3000`、`http://127.0.0.1:3000`；可用 `--origin` 追加）。升级后第一帧必须携带打印的 token，否则 Agent 回复 `auth:fail` 并以 4001 关闭连接。
 - 页面从不会向 Agent 发送文件路径或命令。
-- Phase 0 不含 MCP 协议或界面。Agent 已会从 `agent/config.json`（已加入 git 忽略；可复制 `agent/config.example.json`）读取 MCP stdio 服务器定义；MCP 支持落地后，这些服务器也只能从该文件启动，页面无法新增或修改条目。
+- MCP stdio 服务器从 `agent/config.json`（或 `--config`；可复制 `agent/config.example.json`）读取，页面只能按名称选择；命令、参数和环境变量都留在该文件中。远程 MCP 与 A2A 直接从浏览器发起。
 
 ## 构建所用技术 🔧
 
@@ -317,7 +333,7 @@ docker run -p 3000:80 all-fc:latest
 
 1. 使用 git [克隆本仓库](https://help.github.com/en/articles/cloning-a-repository)。
 2. 用 `npm ci` 安装依赖（Node 18）。
-3. 用 `npm run generate` 构建静态文件。
+3. 用 `npm run generate` 构建静态文件（同时生成 `static/downloads/all-fc-agent.zip`）。
 4. 构建产物位于 `./dist`。
 
 ## 贡献 🍰

@@ -1,6 +1,6 @@
 {
   "name": "all-fc",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "description": "A free, fast and beautiful API request builder",
   "author": "erikwang2013",
   "private": true,
@@ -11,12 +11,12 @@
     "@babel/compat-data": "7.9.0"
   },
   "scripts": {
-    "predev": "node build.js --dev",
+    "predev": "node build.js && node scripts/build-agent-package.js",
     "dev": "nuxt",
-    "prebuild": "node build.js",
+    "prebuild": "node build.js && node scripts/build-agent-package.js",
     "build": "nuxt build",
     "start": "nuxt start",
-    "pregenerate": "node build.js",
+    "pregenerate": "node build.js && node scripts/build-agent-package.js",
     "generate": "nuxt generate",
     "agent": "node agent/index.js",
     "test:unit": "node --test test/*.test.mjs",
@@ -27,7 +27,8 @@
     "e2e:open": "cypress open",
     "dev:e2e": "server-test dev :3000 e2e:open",
     "pretty-quick": "pretty-quick --staged --pattern \"**/*.*(html|js|json|vue)\"",
-    "test": "npm run build && start-server-and-test start http-get://localhost:3000 e2e"
+    "test": "npm run build && start-server-and-test start http-get://localhost:3000 e2e",
+    "build:agent-package": "node scripts/build-agent-package.js"
   },
   "husky": {
     "hooks": {
@@ -55,7 +56,6 @@
     "graphql-language-service-interface": "^2.3.3",
     "hls.js": "^1.7.3",
     "nuxt": "^2.12.0",
-    "nuxt-i18n": "^6.6.1",
     "paho-mqtt": "^1.1.0",
     "sip.js": "^0.21.2",
     "socket.io-client": "^2.3.0",

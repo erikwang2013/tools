@@ -15,7 +15,12 @@ class SessionManager {
   }
 
   async open(id, protocol, config) {
-    const impl = this.adapters[protocol]
+    let impl
+    try {
+      impl = this.adapters[protocol]
+    } catch (error) {
+      this.fail(id, null, `protocol unavailable: ${error.message}`)
+    }
     if (!impl) this.fail(id, null, `unknown protocol: ${protocol}`)
     if (this.sessions.has(id)) this.fail(id, null, `session already open: ${id}`)
     if (this.sessions.size >= this.maxSessions) this.fail(id, null, "too many sessions")

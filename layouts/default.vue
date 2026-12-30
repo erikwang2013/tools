@@ -25,13 +25,9 @@ export default {
   },
 
   head() {
-    const locales = this.$i18n.locales.map(locale => locale.code)
-    const parts = this.$route.path.replace(/\/+$/, "").split("/").filter(Boolean)
-    if (parts.length && locales.includes(parts[0])) parts.shift()
-    const path = parts.length ? `/${parts.join("/")}` : "/"
+    const path = this.$route.path.replace(/\/+$/, "") || "/"
     const seo = getRouteSeo(path, this.$i18n.locale)
-    const pathname = this.$route.path.replace(/\/+$/, "") || "/"
-    const canonical = `${SITE_URL}${pathname === "/" ? "/" : pathname}`
+    const canonical = `${SITE_URL}${path}`
     return {
       htmlAttrs: {
         lang: this.localeIso,

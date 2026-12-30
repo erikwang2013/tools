@@ -24,7 +24,7 @@
 
 ---
 
-**Docs: _[使用指南](https://tools.erik.xyz/guide), [Protocol Lab](docs/protocol-lab.md), [Local Agent](agent/README.md)_**
+**Docs: _[Guide](https://tools.erik.xyz/guide), [Protocol Lab docs](https://tools.erik.xyz/docs/protocol-lab), [Local Agent docs & download](https://tools.erik.xyz/docs/agent), [About](https://tools.erik.xyz/about)_**
 
 <div align="center">
   <br>
@@ -184,15 +184,13 @@ _Requests with Pre-Request Scripts are indicated in History entries_
  - Copy Request Link <kbd>Ctrl</kbd> + <kbd>K</kbd>
  - Reset Request <kbd>Ctrl</kbd> + <kbd>L</kbd>
 
-🌎 **i18n β**: Experience the app in your own language.
+🌎 **i18n β**: Switch between **简体中文** and **English** instantly.
 
  1. Scroll down to the footer
- 2. Click "Choose Language" icon button
- 3. Select your language from the menu
+ 2. Click the "Choose Language" icon button
+ 3. Pick a language from the menu; the UI, title and `<html lang>` update immediately and the choice is saved in local storage
 
-_Keep in mind: Translations aren't available for all source and target language combinations_
-
-**To provide a localized experience for users around the world, you can add you own translations.**
+_Translations live in `lang/zh-CN.json` and `lang/en-US.json`; missing keys fall back to English._
 
 _**Translations are welcome via pull request to this repository.**_
 
@@ -237,15 +235,33 @@ _Add-ons are developed and maintained under **[Official Postwoman Organization](
 
 You're done!
 
+## Documentation 📚
+
+All guides and reference pages live inside the app — no external docs site needed:
+
+- [Guide](https://tools.erik.xyz/guide) — quick start, realtime debugging, Protocol Lab tutorial, local Agent, collections and shortcuts
+- [Protocol Lab docs](https://tools.erik.xyz/docs/protocol-lab) — protocol groups, browser-direct vs Agent, field notes and subset limits
+- [Local Agent docs & download](https://tools.erik.xyz/docs/agent) — one-click start scripts for Windows, macOS, Linux and HarmonyOS
+- [About](https://tools.erik.xyz/about) — project overview, references and open source acknowledgements
+
 ## Protocol Lab 🧪
 
 The Protocol Lab at `/protocols` is a generic workbench for non-HTTP protocols. It ships the full catalogue: HTTP family (SOAP, JSON-RPC, XML-RPC, OData, HTTP binary, HTTP/2, HTTP/3), browser realtime (HLS, WebRTC, STOMP/XMPP/SIP), raw transports (TCP, UDP, raw socket, Unix sockets, RTSP, RTMP, RTP/RTCP, ISO 8583), RPC and messaging (gRPC, Dubbo, Thrift, Hessian, AMQP, Kafka, STOMP-TCP), and IoT/industrial (CoAP, LwM2M, OPC UA, Modbus, DNP3, IEC 104, BACnet/IP).
 
-Protocols that a browser cannot open directly run through the Local Agent below. Field reference, subset limits, receive encodings, payload modes and a manual test checklist are in [docs/protocol-lab.md](docs/protocol-lab.md). The Agent's local CPU processing budget is p99 < 10 ms (`npm run bench:agent`); wall time is reported separately and excludes external network/broker/device time.
+14 entries connect directly from the browser: the HTTP family (including HTTP/2 and HTTP/3, negotiated automatically by the browser over HTTPS; CORS applies), HLS, WebRTC, STOMP/XMPP/SIP over WebSocket, and remote MCP/A2A. The other 24 raw protocols (TCP/UDP, raw sockets, RTSP/RTMP/RTP/RTCP, ISO 8583, gRPC, Dubbo, Thrift, Hessian, AMQP, Kafka, STOMP-TCP, CoAP, LwM2M, OPC UA, Modbus, DNP3, IEC 104, BACnet/IP, Webhooks, MCP stdio) run through the Local Agent below because browsers cannot open raw TCP/UDP sockets. The full tutorial, field reference and limits are in the in-app [Protocol Lab docs](https://tools.erik.xyz/docs/protocol-lab) (mirrored in [docs/protocol-lab.md](docs/protocol-lab.md)). The Agent's local CPU processing budget is p99 < 10 ms (`npm run bench:agent`); wall time is reported separately and excludes external network/broker/device time.
 
 ## Local Agent 🤖
 
 A small WebSocket agent that gives the Protocol Lab raw TCP/UDP sockets. It listens on loopback only and authenticates each connection with a token.
+
+### Download & one-click start (Windows / macOS / Linux / HarmonyOS)
+
+1. Download [`all-fc-agent.zip`](https://tools.erik.xyz/downloads/all-fc-agent.zip) — the site build generates it into `static/downloads/` (run `npm run build:agent-package` yourself if needed).
+2. Unzip it and run the script for your system: `start-windows.bat` (double-click), `start-macos.command` (double-click, or `bash start-macos.command`), `start-linux.sh` (`bash start-linux.sh`), or `start-harmony.sh` (`sh start-harmony.sh` in a terminal that provides Node.js 18+ on HarmonyOS).
+3. The first run installs dependencies automatically (`npm ci --omit=dev`); Node.js 18+ is required.
+4. Paste the printed token into **Settings → Local Agent** and click **Connect**.
+
+Step-by-step instructions, security notes and troubleshooting: [Local Agent docs](https://tools.erik.xyz/docs/agent).
 
 **Use Node 18** for both the app and the agent: Nuxt 2.12's `esm` loader crashes on Node 20+ (`package.json` declares `>=18`). The repo's `.nvmrc` pins 18, so `nvm use 18` covers everything.
 
@@ -271,7 +287,7 @@ Open **Settings → Local Agent**, keep the default URL, paste the printed token
 - The agent's control plane (HTTP/WebSocket) binds `127.0.0.1` only; `--host` refuses anything else. A UDP session's data socket binds `127.0.0.1` for loopback targets and the wildcard address (`0.0.0.0`) for LAN targets, which is required to receive their replies.
 - Every WebSocket upgrade must come from an exact-match Origin in the allowlist (`https://tools.erik.xyz`, `http://localhost:3000`, `http://127.0.0.1:3000`; add more with `--origin`). After the upgrade, the first frame must carry the printed token, or the agent replies `auth:fail` and closes with code 4001.
 - The page never sends file paths or commands to the agent.
-- Phase 0 has no MCP protocol or UI. The agent already reads MCP stdio server definitions from `agent/config.json` (git-ignored; copy `agent/config.example.json`); when MCP support lands, those servers will only be startable from that file, and the page will not be able to add or modify entries.
+- MCP stdio servers are read from `agent/config.json` (or `--config`; copy `agent/config.example.json`). The page can only select them by name — commands, args and environment stay in that file. Remote MCP and A2A run from the browser.
 
 ## Built with 🔧
 
@@ -319,7 +335,7 @@ The image ships `nginx.conf` with HSTS, CSP, `X-Content-Type-Options`, `Referrer
 
 1. [Clone this repo](https://help.github.com/en/articles/cloning-a-repository) with git.
 2. Install dependencies with `npm ci` (Node 18).
-3. Build the static files with `npm run generate`.
+3. Build the static files with `npm run generate` (also builds `static/downloads/all-fc-agent.zip`).
 4. Find the built project in `./dist`.
 
 ## Contributing 🍰

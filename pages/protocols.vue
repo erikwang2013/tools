@@ -1,6 +1,6 @@
 <template>
   <div class="page protocols-page">
-    <div class="agent-bar">
+    <div v-if="selected.transport === 'agent'" class="agent-bar">
       <span class="agent-state" :class="agentStatus">
         <span class="status-dot" />
         <pw-icon name="dns" />
@@ -11,7 +11,7 @@
         <span class="agent-start">
           {{ $t("start_agent_command") }}
           <code>npm run agent</code>.
-          <nuxt-link class="agent-settings" :to="localePath('settings')">
+          <nuxt-link class="agent-settings" to="/settings">
             {{ $t("settings") }}
           </nuxt-link>
         </span>

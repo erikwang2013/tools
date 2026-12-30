@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.14.0 (2026-12-30)
+
+**Working i18n, browser-direct HTTP/2 & HTTP/3, in-app docs and one-click Agent bundle**
+
+- i18n rework: replaced the broken nuxt-i18n routing setup with a lightweight client-side i18n plugin ($t + $i18n with interpolation and English fallback). The footer language menu now switches between 简体中文 and English instantly without reloading, updates the title/meta/`<html lang>` and persists the choice in localStorage. Removed the incomplete de/fr/es/fa/id/ja/ko/pt/tr packs, locale-prefixed URLs, hreflang alternates and the nuxt-i18n dependency; sitemap is single-language again.
+- Protocols: HTTP/2 and HTTP/3 now connect directly from the browser (browser-negotiated over HTTPS, CORS applies; "Retry via Agent" available when blocked) instead of requiring the Agent; the Agent status bar on /protocols only appears for protocols that actually need the Agent; Agent reports a clear "protocol unavailable" error when a protocol dependency is missing.
+- Docs: added bilingual in-app pages /docs/protocol-lab and /docs/agent; updated the /guide tutorial with Protocol Lab steps, collections/environments, language switch, and replaced GitHub doc links with internal pages; added sidebar links, SEO routes and sitemap entries. Updated README, README.zh-CN, docs/protocol-lab.md and agent/README.md (browser-direct vs Agent split, MCP notes, download instructions).
+- Agent bundle: `npm run build:agent-package` (run by predev/prebuild/pregenerate) produces `static/downloads/all-fc-agent.zip` (~98 KB) with the Agent source and one-click start scripts for Windows, macOS, Linux and HarmonyOS; scripts check Node 18+ and auto-install dependencies on first run. The /docs/agent page links to the bundle.
+
 ## v1.13.0 (2026-12-30)
 
 **Accessibility, localized SEO, self-hosted workbox and hardening**

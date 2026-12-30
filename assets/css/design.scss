@@ -945,3 +945,146 @@ kbd {
     display: none;
   }
 }
+
+/* Documentation pages */
+.docs-page {
+  max-width: 980px;
+}
+
+.docs-article {
+  padding: 22px 24px;
+  border: 1px solid var(--brd-color);
+  border-radius: var(--radius);
+  background-color: var(--bg-light-color);
+  font-size: 13.5px;
+  line-height: 1.7;
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    margin: 26px 0 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--brd-color);
+    font-size: 17px;
+  }
+
+  h3 {
+    margin: 18px 0 6px;
+    font-size: 14.5px;
+  }
+
+  p {
+    margin: 0 0 10px;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 12px;
+    padding-left: 20px;
+    flex-flow: column nowrap;
+  }
+
+  li {
+    display: list-item;
+    width: auto;
+    margin: 4px 0;
+  }
+
+  a {
+    color: var(--ac-color);
+  }
+
+  code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--bg-dark-color);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  pre {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    border: 1px solid var(--brd-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-color);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+
+    code {
+      padding: 0;
+      background: transparent;
+    }
+  }
+
+  table {
+    width: 100%;
+    margin: 0 0 14px;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+
+  th,
+  td {
+    padding: 8px 10px;
+    border: 1px solid var(--brd-color);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--bg-dark-color);
+    font-weight: 600;
+  }
+
+  .docs-note {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--brd-color);
+    border-left: 3px solid var(--ac-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-color);
+  }
+
+  .docs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+
+    span {
+      color: var(--fg-light-color);
+      font-size: 12.5px;
+    }
+  }
+
+  .docs-button {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--radius-sm);
+    background: var(--ac-color);
+    color: var(--act-color);
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .docs-article {
+    padding: 14px;
+
+    table {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+}

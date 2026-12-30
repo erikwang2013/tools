@@ -9,7 +9,7 @@
               <div class="flex-wrap">
                 <label for="generatedCode">{{ $t("javascript_code") }}</label>
                 <div>
-                  <nuxt-link :to="localePath('guide')" v-tooltip="$t('guide')">
+                  <nuxt-link to="/guide" v-tooltip="$t('guide')">
                     <button class="icon" :aria-label="$t('guide')">
                       <pw-icon name="help" />
                     </button>
@@ -458,7 +458,7 @@
               <div class="flex-wrap">
                 <label for="generatedCode">{{ $t("javascript_code") }}</label>
                 <div>
-                  <nuxt-link :to="localePath('guide')" v-tooltip="$t('guide')">
+                  <nuxt-link to="/guide" v-tooltip="$t('guide')">
                     <button class="icon" :aria-label="$t('guide')">
                       <pw-icon name="help" />
                     </button>

@@ -79,3 +79,6 @@ ruvector.db
 # Local agent instructions (ruflo init output)
 /AGENTS.md
 /CLAUDE.md
+
+# Generated downloads
+static/downloads/

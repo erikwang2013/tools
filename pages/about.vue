@@ -151,11 +151,6 @@ export default {
           role: "State management",
         },
         {
-          name: "vue-i18n",
-          url: "https://github.com/kazupon/vue-i18n",
-          role: "Internationalization",
-        },
-        {
           name: "Ace Editor",
           url: "https://github.com/ajaxorg/ace",
           role: "Code editor",

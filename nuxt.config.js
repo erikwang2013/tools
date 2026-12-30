@@ -11,88 +11,9 @@ const {
   getRouteSeo,
   getGuideHowto,
 } = require("./seo/routes")
-const defaultLocale = "cn"
-const locales = [
-  {
-    code: "en",
-    name: "English",
-    iso: "en-US",
-    file: "en-US.json",
-  },
-  {
-    code: "es",
-    name: "Español",
-    iso: "es-ES",
-    file: "es-ES.json",
-  },
-  {
-    code: "fr",
-    name: "Français",
-    iso: "fr-FR",
-    file: "fr-FR.json",
-  },
-  {
-    code: "fa",
-    name: "Farsi",
-    iso: "fa-IR",
-    file: "fa-IR.json",
-  },
-  {
-    code: "pt",
-    name: "Português Brasileiro",
-    iso: "pt-BR",
-    file: "pt-BR.json",
-  },
-  {
-    code: "cn",
-    name: "简体中文",
-    iso: "zh-CN",
-    file: "zh-CN.json",
-  },
-  {
-    code: "id",
-    name: "Bahasa Indonesia",
-    iso: "id-ID",
-    file: "id-ID.json",
-  },
-  {
-    code: "tr",
-    name: "Türkçe",
-    iso: "tr-TR",
-    file: "tr-TR.json",
-  },
-  {
-    code: "de",
-    name: "Deutsch",
-    iso: "de-DE",
-    file: "de-DE.json",
-  },
-  {
-    code: "ja",
-    name: "日本語",
-    iso: "ja-JP",
-    file: "ja-JP.json",
-  },
-  {
-    code: "ko",
-    name: "한국어",
-    iso: "ko-KR",
-    file: "ko-KR.json",
-  },
-]
-const localeAlternates = locales.map(locale => ({
-  hid: `alternate-hreflang-${locale.iso}`,
-  rel: "alternate",
-  hreflang: locale.iso,
-  href: `${siteUrl}${locale.code === defaultLocale ? "/" : "/" + locale.code}`,
-}))
-const sitemapPages = ["", "/doc", "/graphql", "/realtime", "/settings", "/protocols", "/guide", "/about"]
-const sitemapRoutes = locales
-  .map(locale => {
-    const prefix = locale.code === defaultLocale ? "" : `/${locale.code}`
-    return sitemapPages.map(page => `${prefix}${page}` || "/")
-  })
-  .reduce((all, list) => all.concat(list), [])
+const defaultLocale = { code: "cn", iso: "zh-CN" }
+const sitemapPages = ["", "/doc", "/graphql", "/realtime", "/settings", "/protocols", "/guide", "/about", "/docs/protocol-lab", "/docs/agent"]
+const sitemapRoutes = sitemapPages.map(page => page || "/")
 // Sets the base path for the router.
 // Important for deploying to GitHub pages.
 // -- Travis includes the author in the repo slug,
@@ -308,13 +229,6 @@ export default {
         href: `${siteUrl}/`,
       },
       {
-        hid: "alternate-hreflang-x-default",
-        rel: "alternate",
-        hreflang: "x-default",
-        href: `${siteUrl}/`,
-      },
-      ...localeAlternates,
-      {
         rel: "preconnect",
         href: "https://busuanzi.ibruce.info",
       },
@@ -382,6 +296,7 @@ export default {
    ** Plugins to load before mounting the App
    */
   plugins: [
+    "~/plugins/i18n",
     "~/plugins/icons",
     {
       src: "~/plugins/vuex-persist",
@@ -404,7 +319,6 @@ export default {
     ["@nuxtjs/toast"],
     ["@nuxtjs/sitemap"],
     ["@nuxtjs/robots"],
-    ["nuxt-i18n"],
   ],
   pwa: {
     workbox: {
@@ -465,16 +379,6 @@ export default {
     Allow: "/",
     Sitemap: `${siteUrl}/sitemap.xml`,
   },
-  i18n: {
-    locales,
-    defaultLocale,
-    vueI18n: {
-      // zh-CN is missing most keys; fall back to the complete English file.
-      fallbackLocale: "en",
-    },
-    lazy: true,
-    langDir: "lang/",
-  },
   /*
    ** Build configuration
    */
@@ -522,19 +426,14 @@ export default {
             continue
           }
           if (!entry.name.endsWith(".html")) continue
-          const code = path.relative(generator.distPath, dir).split(path.sep)[0] || defaultLocale
-          const locale =
-            locales.find(l => l.code === code) || locales.find(l => l.code === defaultLocale)
+          const locale = defaultLocale
           let html = fs.readFileSync(file, "utf8")
 
           if (entry.name === "index.html") {
             const rel = path.relative(generator.distPath, file).replace(/index\.html$/, "")
             const route = ("/" + rel.split(path.sep).join("/")).replace(/\/+$/, "") || "/"
             const canonical = `${siteUrl}${route === "/" ? "/" : route}`
-            const pagePath = route.replace(
-              new RegExp(`^/(${locales.map(l => l.code).join("|")})(?=/|$)`),
-              ""
-            ) || "/"
+            const pagePath = route
             const seo = getRouteSeo(pagePath, locale.code)
             const pageTitle = `${seo.title} · All-FC`
             const description = escapeHtml(seo.description)
@@ -593,20 +492,7 @@ export default {
               .replace(/(<link[^>]*data-hid="canonical"[^>]*href=")[^"]*(")/, `$1${canonical}$2`)
               .replace(/(<meta[^>]*property="og:url"[^>]*content=")[^"]*(")/, `$1${canonical}$2`)
               .replace(/(<meta[^>]*name="twitter:url"[^>]*content=")[^"]*(")/, `$1${canonical}$2`)
-            for (const l of locales) {
-              html = html.replace(
-                new RegExp(`(<link[^>]*data-hid="alternate-hreflang-${l.iso}"[^>]*href=")[^"]*(")`),
-                `$1${siteUrl}${l.code === defaultLocale ? "" : `/${l.code}`}${
-                  pagePath === "/" ? "/" : pagePath
-                }$2`
-              )
-            }
-            html = html
-              .replace(
-                /(<link[^>]*data-hid="alternate-hreflang-x-default"[^>]*href=")[^"]*(")/,
-                `$1${siteUrl}${pagePath === "/" ? "/" : pagePath}$2`
-              )
-              .replace("</head>", `${ld}${howTo}</head>`)
+            html = html.replace("</head>", `${ld}${howTo}</head>`)
           }
 
           if (!/<html[^>]*\blang=/.test(html)) {
