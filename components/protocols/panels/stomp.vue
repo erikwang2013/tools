@@ -56,6 +56,7 @@ export default {
       try {
         const module = await import("@stomp/stompjs")
         const Client = module.Client
+        await this.disconnect()
         let brokerURL = this.fields.brokerUrl
         if (this.fields.transport === "agent") {
           const opened = await agentClient.open("ws-bridge", {
@@ -82,6 +83,7 @@ export default {
         })
         this.client.activate()
       } catch (error) {
+        this.releaseBridge()
         this.fail(error)
       } finally {
         this.busy = false
@@ -112,14 +114,17 @@ export default {
         "sent"
       )
     },
+    releaseBridge() {
+      if (this.bridgeSessionId) agentClient.close(this.bridgeSessionId).catch(() => {})
+      this.bridgeSessionId = null
+    },
     async disconnect() {
       if (this.subscription) this.subscription.unsubscribe()
       this.subscription = null
       if (this.client) await this.client.deactivate().catch(() => {})
       this.client = null
       this.connected = false
-      if (this.bridgeSessionId) agentClient.close(this.bridgeSessionId).catch(() => {})
-      this.bridgeSessionId = null
+      this.releaseBridge()
     },
   },
 }

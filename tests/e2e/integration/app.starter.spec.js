@@ -1,8 +1,8 @@
 describe("Visit Home", () => {
-  it('Have a page title with "Postwoman"', () => {
+  it('Have a page title with "All-FC"', () => {
     cy.visit("/", { retryOnStatusCodeFailure: true })
       .get("title")
-      .should("contain", "Postwoman")
+      .should("contain", "All-FC")
   })
 
   it("renders the default Chinese locale", () => {

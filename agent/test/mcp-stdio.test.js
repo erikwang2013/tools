@@ -23,7 +23,15 @@ test("runs a configured MCP stdio server", async () => {
   const manager = new (require("../lib/session").SessionManager)({
     adapters,
     emit: () => {},
-    context: { port: srv.port, mcpServers: { fixture: { command: process.execPath, args: [path.join(__dirname, "fixtures/mcp-server.js")] } } },
+    context: {
+      port: srv.port,
+      mcpServers: {
+        fixture: {
+          command: process.execPath,
+          args: [path.join(__dirname, "fixtures/mcp-server.js")],
+        },
+      },
+    },
   })
   const { ready } = await manager.open("m1", "mcp-stdio", { server: "fixture" })
   assert.equal(ready.name, "fixture")
@@ -48,4 +56,15 @@ test("rejects an unknown MCP server without exposing commands", async () => {
     context: { port: 0, mcpServers: {} },
   })
   await assert.rejects(manager.open("m2", "mcp-stdio", { server: "nope" }), /unknown MCP server/)
+})
+
+test("rejects quickly when the MCP command cannot be spawned", async () => {
+  const manager = new (require("../lib/session").SessionManager)({
+    adapters,
+    emit: () => {},
+    context: { port: 0, mcpServers: { missing: { command: "/nonexistent/all-fc-mcp-command" } } },
+  })
+  const started = Date.now()
+  await assert.rejects(manager.open("m3", "mcp-stdio", { server: "missing" }), /ENOENT/)
+  assert.ok(Date.now() - started < 2000)
 })

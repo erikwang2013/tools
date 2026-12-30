@@ -1,9 +1,9 @@
 {
-  "name": "postwoman-agent",
+  "name": "all-fc-agent",
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=18 <19"
+    "node": ">=18"
   },
   "scripts": {
     "start": "node index.js",

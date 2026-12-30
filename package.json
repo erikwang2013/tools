@@ -1,11 +1,11 @@
 {
-  "name": "postwoman",
-  "version": "1.11.1",
+  "name": "all-fc",
+  "version": "1.12.0",
   "description": "A free, fast and beautiful API request builder",
   "author": "liyasthomas",
   "private": true,
   "engines": {
-    "node": ">=16 <20"
+    "node": ">=18"
   },
   "overrides": {
     "@babel/compat-data": "7.9.0"
@@ -19,7 +19,7 @@
     "pregenerate": "node build.js",
     "generate": "nuxt generate",
     "agent": "node agent/index.js",
-    "test:unit": "node --test test",
+    "test:unit": "node --test test/*.test.mjs",
     "test:agent": "npm --prefix agent test",
     "bench:agent": "node agent/bench/local-latency.js",
     "test:perf": "npm --prefix agent run test:perf",
@@ -27,7 +27,7 @@
     "e2e:open": "cypress open",
     "dev:e2e": "server-test dev :3000 e2e:open",
     "pretty-quick": "pretty-quick --staged --pattern \"**/*.*(html|js|json|vue)\"",
-    "test": "start-server-and-test start http-get://localhost:3000 e2e"
+    "test": "npm run build && start-server-and-test start http-get://localhost:3000 e2e"
   },
   "husky": {
     "hooks": {
@@ -49,10 +49,11 @@
     "@stomp/stompjs": "^6.1.2",
     "@xmpp/client": "^0.13.6",
     "ace-builds": "^1.4.8",
+    "axios": "^0.19.2",
+    "cookie": "^0.4.0",
     "graphql": "^14.6.0",
     "graphql-language-service-interface": "^2.3.3",
     "hls.js": "^1.7.3",
-    "hooks": "^0.3.2",
     "nuxt": "^2.12.0",
     "nuxt-i18n": "^6.6.1",
     "paho-mqtt": "^1.1.0",
@@ -60,7 +61,6 @@
     "socket.io-client": "^2.3.0",
     "v-tooltip": "^2.0.3",
     "vue-virtual-scroll-list": "^1.4.6",
-    "vuejs-auto-complete": "^0.9.0",
     "vuex-persist": "^2.2.0",
     "yargs-parser": "^18.1.1"
   },

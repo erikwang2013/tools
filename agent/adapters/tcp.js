@@ -4,6 +4,7 @@ const { toBuffer, fromBuffer } = require("../lib/payload")
 
 const ENCODINGS = new Set(["utf8", "base64"])
 const FRAMINGS = new Set(["none", "line"])
+const MAX_LINE_BYTES = 16 * 1024 * 1024
 
 module.exports = {
   id: "tcp",
@@ -50,6 +51,12 @@ module.exports = {
           return
         }
         remainder += decoder.write(buf)
+        if (remainder.length > MAX_LINE_BYTES) {
+          remainder = ""
+          emit({ type: "error", payload: { message: "TCP line buffer limit exceeded" } })
+          socket.destroy()
+          return
+        }
         const lines = remainder.split("\n")
         remainder = lines.pop()
         for (const line of lines) emitLine(line)

@@ -74,14 +74,17 @@ class RtmpChunkDecoder {
       csid = 64 + buf[1] + buf[2] * 256
       offset = 3
     }
-    const state = this.streams.get(csid) || {
-      timestamp: 0,
-      length: 0,
-      typeId: 0,
-      streamId: 0,
-      extended: false,
-      pending: null,
-    }
+    const stored = this.streams.get(csid)
+    const state = stored
+      ? { ...stored }
+      : {
+          timestamp: 0,
+          length: 0,
+          typeId: 0,
+          streamId: 0,
+          extended: false,
+          pending: null,
+        }
     const headerSizes = [11, 7, 3, 0]
     const headerSize = headerSizes[fmt]
     if (buf.length < offset + headerSize) return 0
@@ -107,10 +110,7 @@ class RtmpChunkDecoder {
     state.extended = timestampField === 0xffffff || (fmt === 3 && state.extended)
     offset += headerSize
     if (state.extended) {
-      if (buf.length < offset + 4) {
-        this.streams.set(csid, state)
-        return 0
-      }
+      if (buf.length < offset + 4) return 0
       const extended = buf.readUInt32BE(offset)
       if (fmt === 0) state.timestamp = extended
       else if (fmt === 1 || fmt === 2) state.timestamp = (state.timestamp - timestampDelta + extended) >>> 0
@@ -128,10 +128,7 @@ class RtmpChunkDecoder {
     }
     const pending = state.pending
     const size = Math.min(this.chunkSize, pending.remaining)
-    if (buf.length < offset + size) {
-      this.streams.set(csid, state)
-      return 0
-    }
+    if (buf.length < offset + size) return 0
     if (size) pending.chunks.push(Buffer.from(buf.subarray(offset, offset + size)))
     pending.remaining -= size
     offset += size

@@ -2,6 +2,8 @@ const net = require("node:net")
 const { parseThriftIdl } = require("../lib/thrift-idl")
 const { decodeThriftResult, encodeThriftCall } = require("../lib/thrift")
 
+const MAX_BUFFER_BYTES = 16 * 1024 * 1024
+
 module.exports = {
   id: "thrift",
   create(config = {}, emit) {
@@ -32,6 +34,12 @@ module.exports = {
 
     socket.on("data", chunk => {
       buffer = Buffer.concat([buffer, chunk])
+      if (buffer.length > MAX_BUFFER_BYTES) {
+        buffer = Buffer.alloc(0)
+        emit({ type: "error", payload: { message: "Thrift response too large" } })
+        socket.destroy()
+        return
+      }
       for (;;) {
         try {
           const result = decodeThriftResult(buffer, { method: config.method, proto })

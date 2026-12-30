@@ -6,6 +6,38 @@ agent/node_modules/
 .nuxt/
 dist/
 .postwoman/version.json
+static/sw.js
+
+# Generated static site output at the repo root (nuxt generate + deploy sync)
+/_nuxt/
+/404.html
+/index.html
+/sitemap.xml
+/robots.txt
+/sw.js
+/favicon.ico
+/logo.jpg
+/logo.png
+/logo.svg
+/icons/
+/images/
+/fonts/
+/de/
+/en/
+/es/
+/fa/
+/fr/
+/id/
+/ja/
+/ko/
+/pt/
+/tr/
+/doc/
+/graphql/
+/guide/
+/realtime/
+/settings/
+/protocols/index.html
 
 # Agent local config (may contain machine-specific commands/paths)
 agent/config.json
@@ -27,3 +59,19 @@ test-results/
 !.env.example
 *.log
 .DS_Store
+.well-known/acme-challenge/
+
+# Local tooling / runtime data (never commit)
+.claude/
+.claude-flow/
+.agents/
+.swarm/
+ruvector.db
+.mcp.json
+
+# Local env
+.env.local
+.env.*.local
+
+# Codex local configuration
+.codex/

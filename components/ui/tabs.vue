@@ -1,9 +1,14 @@
 <template>
   <div class="tabs-wrapper">
     <div class="tabs">
-      <ul>
-        <li v-for="tab in tabs" :class="{ 'is-active': tab.isActive }">
-          <a :href="tab.href" @click="selectTab(tab)">
+      <ul role="tablist">
+        <li v-for="tab in tabs" :key="tab.id" :class="{ 'is-active': tab.isActive }">
+          <a
+            :href="'#' + tab.id"
+            role="tab"
+            :aria-selected="tab.isActive ? 'true' : 'false'"
+            @click.prevent="selectTab(tab)"
+          >
             <pw-icon v-if="tab.icon" :name="normalizeIcon(tab.icon)" />
             <span v-if="tab.label">{{ tab.label }}</span>
           </a>

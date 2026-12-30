@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.12.0 (2026-12-30)
+
+**All-FC rebrand, audit fixes and About page**
+
+- Renamed the project from Postwoman to All-FC (packages, UI brand, titles/meta, locales, exported file names, agent identifiers); internal storage keys and the Vuex namespace stay unchanged for data compatibility.
+- Added the About page (`/about`) with references and open source acknowledgements; linked from the sidebar and sitemap. Added Chinese README (`README.zh-CN.md`) with a language switcher.
+- Agent fixes: ISO 8583 non-numeric length headers no longer loop forever; mcp-stdio spawn failures reject immediately and stdin errors no longer crash the agent; short RTCP reports no longer crash; 16 MiB receive caps for dubbo/thrift/rtsp/ISO 8583/TCP line framing; Thrift/RTSP length validation; HTTP/2 error, timeout and response-size handling; CoAP observe timer; RTMP split-chunk timestamp; DNP3 DirectOperate frame length; RTCP bind address; Hessian abort controller; Modbus writeCoil validation; IEC 104 short ASDU guard; SSE proxy headers and null-body statuses.
+- Web/UI fixes: mask secrets in generated docs; agent fetch supports SSE streams and 204 responses; MCP request timeout covers the body read; template variables support falsy values and ignore prototype keys; collection/environment duplicate-name checks exclude self; URL params sync the address bar; keyboard/ARIA fixes for modal, tabs, toggles and history buttons; guide links and Ctrl/⌘+L shortcut fixed; i18n gaps filled (zh-CN keys, footer, confirm dialogs); GraphQL schema fetch uses the shared request pipeline; read-only import textareas; reactive reset icons.
+- Build/ops/tests: untracked generated site output and ignored local tool data; fixed CNAME; CSP allows the workbox CDN; Apache SPA fallback and security headers; Docker version fallback adds `v`; engines `>=18`; fixed `test:unit` script; added CI workflow; regression tests added (root 41, agent 109); removed dead files and unused deps; declared axios/cookie.
+
 ## v1.11.1 (2026-10-25)
 
 **Agent local latency budget**

@@ -14,6 +14,7 @@ function bindAddress(host) {
 
 module.exports = {
   id: "udp",
+  bindAddress,
   create(config, emit) {
     if (!config || typeof config.host !== "string" || config.host.trim() === "") {
       return Promise.reject(new Error("invalid host"))

@@ -51,14 +51,15 @@ export default {
       try {
         const module = await import("@xmpp/client")
         const xmpp = module.default || module
+        const [username, domain] = String(this.fields.jid || "").split("@")
+        if (!username || !domain) throw new Error("JID must be user@domain")
+        await this.disconnect()
         let service = this.fields.serviceUrl
         if (this.fields.transport === "agent") {
           const opened = await agentClient.open("ws-bridge", { targetUrl: this.fields.serviceUrl })
           this.bridgeSessionId = opened.sessionId
           service = opened.payload.url
         }
-        const [username, domain] = String(this.fields.jid || "").split("@")
-        if (!username || !domain) throw new Error("JID must be user@domain")
         this.xml = xmpp.xml
         this.client = xmpp.client({
           service,
@@ -76,6 +77,7 @@ export default {
         this.connected = true
         this.log("XMPP connected")
       } catch (error) {
+        this.releaseBridge()
         this.fail(error)
       } finally {
         this.busy = false
@@ -95,12 +97,15 @@ export default {
         this.busy = false
       }
     },
+    releaseBridge() {
+      if (this.bridgeSessionId) agentClient.close(this.bridgeSessionId).catch(() => {})
+      this.bridgeSessionId = null
+    },
     async disconnect() {
       if (this.client) await this.client.stop().catch(() => {})
       this.client = null
       this.connected = false
-      if (this.bridgeSessionId) agentClient.close(this.bridgeSessionId).catch(() => {})
-      this.bridgeSessionId = null
+      this.releaseBridge()
     },
   },
 }

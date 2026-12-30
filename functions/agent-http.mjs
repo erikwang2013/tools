@@ -47,9 +47,17 @@ export function createAgentFetch({ url, token, fetchImpl = globalThis.fetch } = 
       const text = await response.text()
       throw new Error(`agent proxy failed (${response.status}): ${text}`)
     }
+    if ((response.headers.get("content-type") || "").includes("text/event-stream")) {
+      const headers = new Headers(response.headers)
+      headers.delete("content-encoding")
+      headers.delete("content-length")
+      headers.delete("transfer-encoding")
+      return new Response(response.body, { status: response.status, headers })
+    }
     const result = await response.json()
+    const nullBodyStatus = result.status === 204 || result.status === 205 || result.status === 304
     const body =
-      result.data == null
+      nullBodyStatus || result.data == null
         ? null
         : result.encoding === "base64"
           ? base64ToBytes(result.data)

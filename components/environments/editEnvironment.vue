@@ -30,8 +30,13 @@
           <div class="flex-wrap">
             <label for="variableList">{{ $t("env_variable_list") }}</label>
             <div>
-              <button class="icon" @click="clearContent($event)" v-tooltip.bottom="$t('clear')">
-                <pw-icon name="clear_all" />
+              <button
+                class="icon"
+                :aria-label="$t('clear')"
+                @click="clearContent"
+                v-tooltip.bottom="$t('clear')"
+              >
+                <pw-icon :name="cleared ? 'done' : 'clear_all'" />
               </button>
             </div>
           </div>
@@ -131,6 +136,7 @@ export default {
   data() {
     return {
       name: undefined,
+      cleared: false,
     }
   },
   watch: {
@@ -152,13 +158,13 @@ export default {
     },
   },
   methods: {
-    clearContent(e) {
+    clearContent() {
       this.$store.commit("postwoman/removeVariables", [])
-      e.target.innerHTML = this.doneButton
+      this.cleared = true
       this.$toast.info(this.$t("cleared"), {
         icon: "clear_all",
       })
-      setTimeout(() => (e.target.innerHTML = "↺"), 1000)
+      setTimeout(() => (this.cleared = false), 1000)
     },
     addEnvironmentVariable() {
       let value = { key: "", value: "" }

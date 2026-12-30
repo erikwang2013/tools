@@ -1,6 +1,15 @@
 node_modules
+agent/node_modules
 .nuxt
 dist
 .postwoman
 .git
 tests
+.swarm
+.claude
+.claude-flow
+.agents
+.mcp.json
+ruvector.db
+.well-known
+_nuxt

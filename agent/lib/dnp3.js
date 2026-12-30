@@ -81,10 +81,8 @@ function buildDirectOperate({ index = 0, value = 1 } = {}) {
   body.writeUInt16LE(index, 6)
   body[8] = value ? 0x41 : 0x01
   body[9] = 1
-  body.writeUInt16LE(0, 10)
-  body.writeUInt16LE(0, 12)
-  body[14] = 0
-  return body.subarray(0, 15)
+  // on-time (10-13), off-time (14-17) and status (18) stay zero
+  return body
 }
 
 function parseApplication(userData) {

@@ -4,7 +4,7 @@ module.exports = {
   id: "hessian",
   create(config = {}, emit) {
     if (!config.url) return Promise.reject(new Error("url is required"))
-    const controller = new AbortController()
+    let active = null
     let closed = false
 
     return Promise.resolve({
@@ -20,6 +20,8 @@ module.exports = {
         if (!Array.isArray(args)) throw new Error("Hessian args must be a JSON array")
         const encoder = new hessian.EncoderV2()
         encoder.write([config.method || "", ...args])
+        const controller = new AbortController()
+        active = controller
         const timeout = setTimeout(() => controller.abort(), Number(config.timeoutMs) || 30000)
         try {
           const response = await fetch(config.url, {
@@ -35,11 +37,12 @@ module.exports = {
           emit({ type: "closed", payload: { reason: "response complete" } })
         } finally {
           clearTimeout(timeout)
+          if (active === controller) active = null
         }
       },
       close() {
         closed = true
-        controller.abort()
+        if (active) active.abort()
       },
     })
   },

@@ -1,4 +1,0 @@
-User-agent: *
-Disallow: 
-Allow: /
-Sitemap: https://tools.erik.xyz/sitemap.xml

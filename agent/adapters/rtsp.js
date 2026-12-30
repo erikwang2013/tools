@@ -1,5 +1,7 @@
 const net = require("node:net")
 const { fromBuffer } = require("../lib/payload")
+
+const MAX_BUFFER_BYTES = 16 * 1024 * 1024
 const {
   buildRtspRequest,
   digestAuthorization,
@@ -78,11 +80,22 @@ module.exports = {
 
     socket.on("data", chunk => {
       buffer = Buffer.concat([buffer, chunk])
-      for (;;) {
-        const response = parseRtspResponse(buffer)
-        if (!response.consumed) break
-        buffer = buffer.subarray(response.consumed)
-        handleResponse(response)
+      if (buffer.length > MAX_BUFFER_BYTES) {
+        buffer = Buffer.alloc(0)
+        emit({ type: "error", payload: { message: "RTSP buffer limit exceeded" } })
+        socket.destroy()
+        return
+      }
+      try {
+        for (;;) {
+          const response = parseRtspResponse(buffer)
+          if (!response.consumed) break
+          buffer = buffer.subarray(response.consumed)
+          handleResponse(response)
+        }
+      } catch (error) {
+        buffer = Buffer.alloc(0)
+        emit({ type: "error", payload: { message: error.message } })
       }
     })
     socket.on("error", error => emit({ type: "error", payload: { message: error.message } }))

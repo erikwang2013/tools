@@ -102,8 +102,13 @@
         <li>
           <div class="flex-wrap">
             <label for="url">{{ $t("url") }}</label>
-            <button class="icon" @click="resetProxy" v-tooltip.bottom="$t('reset_default')">
-              <pw-icon name="clear_all" />
+            <button
+              class="icon"
+              :aria-label="$t('reset_default')"
+              @click="resetProxy"
+              v-tooltip.bottom="$t('reset_default')"
+            >
+              <pw-icon :name="proxyReset ? 'done' : 'clear_all'" />
             </button>
           </div>
           <input
@@ -277,7 +282,7 @@ export default {
             : true,
       },
 
-      doneButton: "✓",
+      proxyReset: false,
 
       agentUrl: "ws://127.0.0.1:3567/agent",
       agentToken: "",
@@ -331,11 +336,11 @@ export default {
       this.settings[key] = !this.settings[key]
       this.$store.commit("postwoman/applySetting", [key, this.settings[key]])
     },
-    resetProxy({ target }) {
+    resetProxy() {
       this.settings.PROXY_URL = ""
-      target.innerHTML = this.doneButton
+      this.proxyReset = true
       this.$toast.info(this.$t("cleared"), {})
-      setTimeout(() => (target.innerHTML = "↺"), 1000)
+      setTimeout(() => (this.proxyReset = false), 1000)
     },
     async connectAgent() {
       try {

@@ -129,7 +129,7 @@ export default {
       this.client = new Paho.Client(
         parseUrl.hostname,
         parseUrl.port != "" ? Number(parseUrl.port) : 8081,
-        `postwoman-${Math.random().toString(16).slice(2)}`
+        `all-fc-${Math.random().toString(16).slice(2)}`
       )
       this.client.connect({
         onSuccess: this.onConnectionSuccess,

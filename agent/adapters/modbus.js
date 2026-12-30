@@ -23,6 +23,9 @@ function validate(config) {
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > max) {
     throw new Error(`quantity must be 1-${max}`)
   }
+  if (action === "writeCoil" && quantity !== 1) {
+    throw new Error("writeCoil supports quantity 1")
+  }
   if (WRITE_ACTIONS.has(action)) {
     const values = String(config.values || "")
       .split(",")

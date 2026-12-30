@@ -47,7 +47,7 @@ function buildRtcpRr(ssrc = 0) {
   return packet
 }
 
-function buildRtcpSdes(ssrc = 0, cname = "postwoman") {
+function buildRtcpSdes(ssrc = 0, cname = "all-fc") {
   const text = Buffer.from(String(cname), "utf8")
   const chunk = Buffer.concat([Buffer.from([1, text.length & 0xff]), text, Buffer.from([0])])
   let body = Buffer.concat([Buffer.alloc(4), chunk])
@@ -71,7 +71,7 @@ function parseRtcpPackets(buffer) {
     const size = (length + 1) * 4
     if (size < 4 || offset + size > buffer.length) break
     const packet = { type, length, count, raw: buffer.subarray(offset + 4, offset + size) }
-    if (type === 200 && size >= 20) {
+    if (type === 200 && size >= 28) {
       packet.ssrc = buffer.readUInt32BE(offset + 4)
       packet.ntp = `${buffer.readUInt32BE(offset + 8)}.${buffer.readUInt32BE(offset + 12)}`
       packet.rtpTimestamp = buffer.readUInt32BE(offset + 16)

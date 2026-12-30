@@ -56,7 +56,7 @@ export default {
   },
   methods: {
     removeEnvironment() {
-      if (!confirm("Are you sure you want to remove this environment?")) return
+      if (!confirm(this.$t("are_you_sure"))) return
       this.$store.commit("postwoman/removeEnvironment", this.environmentIndex)
     },
   },

@@ -47,7 +47,7 @@
       </ul>
     </div>
     <div slot="body">
-      <textarea v-model="environmentJson" rows="8"></textarea>
+      <textarea v-model="environmentJson" rows="8" readonly></textarea>
     </div>
     <div slot="footer">
       <div class="flex-wrap">
@@ -141,7 +141,7 @@ export default {
         type: "text/json",
       })
       let anchor = document.createElement("a")
-      anchor.download = "postwoman-environment.json"
+      anchor.download = "all-fc-environment.json"
       anchor.href = window.URL.createObjectURL(blob)
       anchor.target = "_blank"
       anchor.style.display = "none"

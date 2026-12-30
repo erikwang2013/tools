@@ -1,7 +1,7 @@
 const crypto = require("node:crypto")
 
 function buildRtspRequest({ method, uri, cseq, headers = {} } = {}) {
-  const lines = [`${method} ${uri} RTSP/1.0`, `CSeq: ${cseq}`, "User-Agent: Postwoman-Agent"]
+  const lines = [`${method} ${uri} RTSP/1.0`, `CSeq: ${cseq}`, "User-Agent: All-FC-Agent"]
   for (const [name, value] of Object.entries(headers)) lines.push(`${name}: ${value}`)
   return lines.join("\r\n") + "\r\n\r\n"
 }
@@ -30,7 +30,10 @@ function parseRtspResponse(buffer) {
     if (index === -1) continue
     headers[line.slice(0, index).trim()] = line.slice(index + 1).trim()
   }
-  const length = Number(headers["Content-Length"] || headers["content-length"] || 0)
+  const rawLength = headers["Content-Length"] || headers["content-length"] || "0"
+  if (!/^\d+$/.test(rawLength)) throw new Error("invalid RTSP Content-Length")
+  const length = Number(rawLength)
+  if (length > 16 * 1024 * 1024) throw new Error("RTSP message too large")
   if (buffer.length < headerEnd + 4 + length) return { consumed: 0 }
   return {
     status: Number(match[1]),

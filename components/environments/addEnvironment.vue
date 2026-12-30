@@ -69,7 +69,7 @@ export default {
       ]
       this.$store.commit("postwoman/importAddEnvironments", {
         environments: newEnvironment,
-        confirmation: "Environment added",
+        confirmation: this.$t("environment_added"),
       })
       this.$emit("hide-modal")
     },

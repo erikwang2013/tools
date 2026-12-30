@@ -1,6 +1,8 @@
 const net = require("node:net")
 const { decodeDubboResponse, encodeDubboRequest } = require("../lib/dubbo")
 
+const MAX_BUFFER_BYTES = 16 * 1024 * 1024
+
 module.exports = {
   id: "dubbo",
   create(config = {}, emit) {
@@ -22,6 +24,12 @@ module.exports = {
 
     socket.on("data", chunk => {
       buffer = Buffer.concat([buffer, chunk])
+      if (buffer.length > MAX_BUFFER_BYTES) {
+        buffer = Buffer.alloc(0)
+        emit({ type: "error", payload: { message: "Dubbo response too large" } })
+        socket.destroy()
+        return
+      }
       while (buffer.length >= 16) {
         const length = buffer.readUInt32BE(12)
         if (buffer.length < 16 + length) break

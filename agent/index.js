@@ -76,7 +76,7 @@ async function main() {
     fail(`Failed to start the agent: ${err.message}`)
   }
 
-  console.log(`Postwoman Agent listening on ws://127.0.0.1:${agent.port}/agent`)
+  console.log(`All-FC Agent listening on ws://127.0.0.1:${agent.port}/agent`)
   console.log(`Token: ${agent.token}`)
   console.log(`Allowed origins: ${origins.join(", ")}`)
   console.log("Press Ctrl+C to stop.")

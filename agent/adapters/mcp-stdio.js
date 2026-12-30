@@ -53,7 +53,12 @@ module.exports = {
     child.stderr.on("data", chunk => {
       emit({ type: "log", payload: { level: "warn", message: chunk.toString() } })
     })
+    child.stdin.on("error", error => {
+      emit({ type: "error", payload: { message: error.message } })
+      finish(error.message)
+    })
 
+    let spawned = false
     child.on("error", error => {
       emit({ type: "error", payload: { message: error.message } })
       finish(error.message)
@@ -62,10 +67,11 @@ module.exports = {
 
     return new Promise((resolve, reject) => {
       child.once("spawn", () => {
+        spawned = true
         resolve({
           ready: { name: server },
           send(payload) {
-            if (state.closed) throw new Error("process is not running")
+            if (state.closed || !child.stdin.writable) throw new Error("process is not running")
             const text = payload && payload.encoding === "utf8" ? payload.data : null
             let message
             try {
@@ -88,7 +94,7 @@ module.exports = {
         })
       })
       child.once("error", error => {
-        if (!state.closed) reject(error)
+        if (!spawned) reject(error)
       })
     })
   },

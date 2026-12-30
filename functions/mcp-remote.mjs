@@ -77,36 +77,35 @@ export class McpRemoteClient {
     const id = this.nextId++
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), this.timeoutMs)
-    let response
     try {
-      response = await this.fetchImpl(this.url, {
+      const response = await this.fetchImpl(this.url, {
         method: "POST",
         headers: this.requestHeaders(),
         body: JSON.stringify({ jsonrpc: "2.0", id, method, params: params || {} }),
         signal: controller.signal,
       })
+      const session = response.headers && response.headers.get && response.headers.get("mcp-session-id")
+      if (session) this.sessionId = session
+      if (!response.ok) throw new Error(`MCP request failed (${response.status})`)
+
+      let message
+      if ((response.headers.get("content-type") || "").includes("text/event-stream")) {
+        await parseSse(response, event => {
+          if (!message && event && (event.id === id || event.result || event.error)) message = event
+        })
+      } else {
+        message = await response.json()
+      }
+      if (!message) throw new Error(`MCP response missing for ${method}`)
+      if (message.error) {
+        const error = new Error(message.error.message || "MCP error")
+        error.code = message.error.code
+        error.data = message.error.data
+        throw error
+      }
+      return message.result || {}
     } finally {
       clearTimeout(timer)
     }
-    const session = response.headers && response.headers.get && response.headers.get("mcp-session-id")
-    if (session) this.sessionId = session
-    if (!response.ok) throw new Error(`MCP request failed (${response.status})`)
-
-    let message
-    if ((response.headers.get("content-type") || "").includes("text/event-stream")) {
-      await parseSse(response, event => {
-        if (!message && event && (event.id === id || event.result || event.error)) message = event
-      })
-    } else {
-      message = await response.json()
-    }
-    if (!message) throw new Error(`MCP response missing for ${method}`)
-    if (message.error) {
-      const error = new Error(message.error.message || "MCP error")
-      error.code = message.error.code
-      error.data = message.error.data
-      throw error
-    }
-    return message.result || {}
   }
 }

@@ -1491,6 +1491,7 @@ export default {
           path = path + queryString
         }
         this.path = path
+        this.$store.commit("setState", { value: this.url + this.path, attribute: "uri" })
       },
       deep: true,
     },
@@ -2263,8 +2264,8 @@ export default {
         const date = new Date().toLocaleDateString()
         navigator
           .share({
-            title: "Postwoman",
-            text: `Postwoman • API request builder at ${time} on ${date}`,
+            title: "All-FC",
+            text: `All-FC • API request builder at ${time} on ${date}`,
             url: window.location.href,
           })
           .then(() => {})
@@ -2727,7 +2728,7 @@ export default {
       } else if (e.key === "k" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault()
         this.copyRequest()
-      } else if (e.key === "j" && (e.ctrlKey || e.metaKey)) {
+      } else if (e.key === "l" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault()
         this.$refs.clearAll.click()
       } else if (e.key === "Escape") {

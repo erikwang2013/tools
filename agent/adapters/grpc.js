@@ -26,7 +26,7 @@ module.exports = {
     if (!config.proto) return Promise.reject(new Error("proto is required"))
     if (!config.service) return Promise.reject(new Error("service is required"))
 
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "postwoman-grpc-"))
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "all-fc-grpc-"))
     const file = path.join(dir, "service.proto")
     let definition
     try {

@@ -1,6 +1,10 @@
 const net = require("node:net")
 const { decodeIso8583, encodeIso8583, stripLengthHeader } = require("../lib/iso8583")
 
+const MAX_BUFFER_BYTES = 16 * 1024 * 1024
+const LENGTH_HEADERS = new Set(["none", "2", "4"])
+const LENGTH_ENCODINGS = new Set(["ascii", "binary"])
+
 module.exports = {
   id: "iso8583",
   create(config = {}, emit) {
@@ -10,6 +14,12 @@ module.exports = {
     }
     const lengthHeader = config.lengthHeader || "none"
     const lengthEncoding = config.lengthEncoding || "ascii"
+    if (!LENGTH_HEADERS.has(lengthHeader)) {
+      return Promise.reject(new Error("unsupported lengthHeader"))
+    }
+    if (!LENGTH_ENCODINGS.has(lengthEncoding)) {
+      return Promise.reject(new Error("unsupported lengthEncoding"))
+    }
     const timeoutMs = Number(config.timeoutMs) || 30000
     const socket = net.connect({ host: config.host, port })
     let buffer = Buffer.alloc(0)
@@ -43,18 +53,28 @@ module.exports = {
 
     socket.on("data", chunk => {
       buffer = Buffer.concat([buffer, chunk])
+      if (buffer.length > MAX_BUFFER_BYTES) {
+        emit({ type: "error", payload: { message: "ISO 8583 buffer limit exceeded" } })
+        buffer = Buffer.alloc(0)
+        return
+      }
       if (lengthHeader === "none") {
         handleMessage(buffer)
         buffer = Buffer.alloc(0)
         return
       }
-      for (;;) {
-        const header = stripLengthHeader(buffer, lengthHeader, lengthEncoding)
-        if (header.incomplete) break
-        if (buffer.length < header.size + header.length) break
-        const raw = buffer.subarray(0, header.size + header.length)
-        buffer = buffer.subarray(header.size + header.length)
-        handleMessage(raw)
+      try {
+        for (;;) {
+          const header = stripLengthHeader(buffer, lengthHeader, lengthEncoding)
+          if (header.incomplete) break
+          if (buffer.length < header.size + header.length) break
+          const raw = buffer.subarray(0, header.size + header.length)
+          buffer = buffer.subarray(header.size + header.length)
+          handleMessage(raw)
+        }
+      } catch (error) {
+        buffer = Buffer.alloc(0)
+        emit({ type: "error", payload: { message: error.message } })
       }
     })
     socket.on("error", error => emit({ type: "error", payload: { message: error.message } }))

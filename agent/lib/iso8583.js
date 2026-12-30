@@ -110,7 +110,9 @@ function stripLengthHeader(buffer, lengthHeader, lengthEncoding) {
       return { length: buffer[0], size: 1 }
     }
     if (buffer.length < 2) return { incomplete: true }
-    return { length: Number(buffer.subarray(0, 2).toString()), size: 2 }
+    const raw = buffer.subarray(0, 2).toString("utf8")
+    if (!/^\d{2}$/.test(raw)) throw new Error("invalid ISO 8583 length header")
+    return { length: Number(raw), size: 2 }
   }
   if (lengthHeader === "4") {
     if (lengthEncoding === "binary") {
@@ -118,7 +120,9 @@ function stripLengthHeader(buffer, lengthHeader, lengthEncoding) {
       return { length: buffer.readUInt16BE(0), size: 2 }
     }
     if (buffer.length < 4) return { incomplete: true }
-    return { length: Number(buffer.subarray(0, 4).toString()), size: 4 }
+    const raw = buffer.subarray(0, 4).toString("utf8")
+    if (!/^\d{4}$/.test(raw)) throw new Error("invalid ISO 8583 length header")
+    return { length: Number(raw), size: 4 }
   }
   throw new Error(`unsupported lengthHeader: ${lengthHeader}`)
 }

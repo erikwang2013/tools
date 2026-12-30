@@ -2,7 +2,7 @@
   <aside class="nav-first">
     <nuxt-link class="brand" :to="localePath('index')" :aria-label="$t('home')">
       <logo class="brand-mark" />
-      <span class="brand-name">postwoman</span>
+      <span class="brand-name">all-fc</span>
     </nuxt-link>
 
     <div class="nav-scroll">
@@ -67,6 +67,14 @@
         >
           <pw-icon name="settings" />
           <span>{{ $t("settings") }}</span>
+        </nuxt-link>
+        <nuxt-link
+          :to="localePath('about')"
+          :class="linkActive('/about')"
+          :aria-label="$t('about')"
+        >
+          <pw-icon name="info" />
+          <span>{{ $t("about") }}</span>
         </nuxt-link>
       </nav>
     </div>

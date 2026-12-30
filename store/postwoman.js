@@ -146,11 +146,6 @@ export const mutations = {
     }
     state.environments = [...state.environments, ...environments]
 
-    let index = 0
-    for (let environment of state.environments) {
-      environment.environmentIndex = index
-      index += 1
-    }
     this.$toast.info(confirmation, {
       icon: "folder_shared",
     })
@@ -163,14 +158,9 @@ export const mutations = {
   saveEnvironment({ environments }, payload) {
     const { environment, environmentIndex } = payload
     const { name } = environment
-    const duplicateEnvironment =
-      environments.length === 1
-        ? false
-        : environments.some(
-            item =>
-              item.environmentIndex !== environmentIndex &&
-              item.name.toLowerCase() === name.toLowerCase()
-          )
+    const duplicateEnvironment = environments.some(
+      (item, index) => index !== environmentIndex && item.name.toLowerCase() === name.toLowerCase()
+    )
     if (duplicateEnvironment) {
       this.$toast.info("Duplicate environment")
       return
@@ -184,12 +174,6 @@ export const mutations = {
 
   importCollections(state, collections) {
     state.collections = [...state.collections, ...collections]
-
-    let index = 0
-    for (let collection of collections) {
-      collection.collectionIndex = index
-      index += 1
-    }
   },
 
   addNewCollection({ collections }, collection) {
@@ -218,7 +202,7 @@ export const mutations = {
     const { collection, collectionIndex } = payload
     const { name } = collection
     const duplicateCollection = collections.some(
-      item => item.name.toLowerCase() === name.toLowerCase()
+      (item, index) => index !== collectionIndex && item.name.toLowerCase() === name.toLowerCase()
     )
     if (duplicateCollection) {
       this.$toast.info("Duplicate collection")
@@ -315,40 +299,6 @@ export const mutations = {
       const lastRequestIndex = requests.length - 1
       Vue.set(requests, lastRequestIndex + 1, request)
     }
-  },
-
-  saveRequest({ collections }, payload) {
-    const { request } = payload
-
-    // Remove the old request from collection
-    if (request.hasOwnProperty("oldCollection") && request.oldCollection > -1) {
-      const folder =
-        request.hasOwnProperty("oldFolder") && request.oldFolder >= -1
-          ? request.oldFolder
-          : request.folder
-      if (folder > -1) {
-        collections[request.oldCollection].folders[folder].requests.splice(request.requestIndex, 1)
-      } else {
-        collections[request.oldCollection].requests.splice(request.requestIndex, 1)
-      }
-    } else if (request.hasOwnProperty("oldFolder") && request.oldFolder !== -1) {
-      collections[request.collection].folders[folder].requests.splice(request.requestIndex, 1)
-    }
-
-    delete request.oldCollection
-    delete request.oldFolder
-
-    // Request that is directly attached to collection
-    if (request.folder === -1) {
-      Vue.set(collections[request.collection].requests, request.requestIndex, request)
-      return
-    }
-
-    Vue.set(
-      collections[request.collection].folders[request.folder].requests,
-      request.requestIndex,
-      request
-    )
   },
 
   removeRequest({ collections }, payload) {

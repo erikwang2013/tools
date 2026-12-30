@@ -17,8 +17,9 @@ const main = async () => {
 
   const pkg = require("./package.json")
   const lastTag = runCommand("git", ["tag", "--sort=committerdate"]).split("\n").pop()
+  const fallbackName = pkg.version.startsWith("v") ? pkg.version : `v${pkg.version}`
   const version = {
-    name: process.env.TRAVIS_TAG || lastTag || pkg.version,
+    name: process.env.TRAVIS_TAG || lastTag || fallbackName,
     hash: runCommand("git", ["rev-parse", "--short", "HEAD"]),
   }
 
@@ -33,6 +34,5 @@ const main = async () => {
 
 main().catch(ex => {
   console.error(ex)
-  // Keep the build alive; the footer can fall back to package.json on rebuild.
-  process.exit(0)
+  process.exit(1)
 })

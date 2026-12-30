@@ -33,3 +33,13 @@ test("parses RTCP RR and SDES", () => {
   assert.equal(packets[1].type, 202)
   assert.equal(packets[1].cname, "postwoman")
 })
+
+test("ignores a short RTCP sender report instead of throwing", () => {
+  const short = Buffer.alloc(20)
+  short[0] = 0x80
+  short[1] = 200
+  short.writeUInt16BE(4, 2)
+  const packets = parseRtcpPackets(short)
+  assert.equal(packets.length, 1)
+  assert.equal(packets[0].packetCount, undefined)
+})

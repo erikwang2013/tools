@@ -8,7 +8,7 @@ let opcua
 // node-opcua's default certificate generator can fail on OpenSSL 3. Security
 // mode None still initializes a client certificate, so create a minimal one.
 function ensureCertificate() {
-  const dir = path.join(os.homedir(), ".postwoman-agent", "opcua")
+  const dir = path.join(os.homedir(), ".all-fc-agent", "opcua")
   const certificateFile = path.join(dir, "cert.pem")
   const privateKeyFile = path.join(dir, "key.pem")
   if (fs.existsSync(certificateFile) && fs.existsSync(privateKeyFile)) {
@@ -31,9 +31,9 @@ function ensureCertificate() {
         "-days",
         "3650",
         "-subj",
-        "/CN=postwoman-agent",
+        "/CN=all-fc-agent",
         "-addext",
-        "subjectAltName=URI:urn:postwoman-agent",
+        "subjectAltName=URI:urn:all-fc-agent",
       ],
       { stdio: "ignore" }
     )
@@ -83,8 +83,8 @@ module.exports = {
       endpointMustExist: false,
       securityMode: opcua.MessageSecurityMode.None,
       securityPolicy: opcua.SecurityPolicy.None,
-      applicationName: "Postwoman Agent",
-      applicationUri: "urn:postwoman-agent",
+      applicationName: "All-FC Agent",
+      applicationUri: "urn:all-fc-agent",
       ...(certificate || {}),
       connectionStrategy: { initialDelay: 1000, maxRetry: 2 },
     })

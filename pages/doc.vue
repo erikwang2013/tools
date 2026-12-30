@@ -103,13 +103,13 @@
               <p class="doc-desc" v-if="request.httpPassword">
                 <span>
                   {{ $t("password") }}:
-                  <code>{{ request.httpPassword || $t("none") }}</code>
+                  <code>{{ maskSecret(request.httpPassword) || $t("none") }}</code>
                 </span>
               </p>
               <p class="doc-desc" v-if="request.bearerToken">
                 <span>
                   {{ $t("token") }}:
-                  <code>{{ request.bearerToken || $t("none") }}</code>
+                  <code>{{ maskSecret(request.bearerToken) || $t("none") }}</code>
                 </span>
               </p>
               <h4 v-if="(request.headers || []).length > 0">{{ $t("headers") }}</h4>
@@ -117,7 +117,7 @@
                 <p v-for="header in request.headers" :key="header.key" class="doc-desc">
                   <span>
                     {{ header.key || $t("none") }}:
-                    <code>{{ header.value || $t("none") }}</code>
+                    <code>{{ maskedHeader(header) || $t("none") }}</code>
                   </span>
                 </p>
               </span>
@@ -199,13 +199,13 @@
             <p class="doc-desc" v-if="request.httpPassword">
               <span>
                 {{ $t("password") }}:
-                <code>{{ request.httpPassword || $t("none") }}</code>
+                <code>{{ maskSecret(request.httpPassword) || $t("none") }}</code>
               </span>
             </p>
             <p class="doc-desc" v-if="request.bearerToken">
               <span>
                 {{ $t("token") }}:
-                <code>{{ request.bearerToken || $t("none") }}</code>
+                <code>{{ maskSecret(request.bearerToken) || $t("none") }}</code>
               </span>
             </p>
             <h4 v-if="(request.headers || []).length > 0">{{ $t("headers") }}</h4>
@@ -213,7 +213,7 @@
               <p v-for="header in request.headers" :key="header.key" class="doc-desc">
                 <span>
                   {{ header.key || $t("none") }}:
-                  <code>{{ header.value || $t("none") }}</code>
+                  <code>{{ maskedHeader(header) || $t("none") }}</code>
                 </span>
               </p>
             </span>
@@ -359,6 +359,14 @@ export default {
   },
 
   methods: {
+    maskSecret(value) {
+      return value ? "••••••" : ""
+    },
+    maskedHeader(header) {
+      const sensitive = /authorization|cookie|token|secret|password|api[-_]?key/i
+      if (sensitive.test(String(header.key || ""))) return this.maskSecret(header.value)
+      return header.value || ""
+    },
     uploadCollection() {
       this.rawInput = true
       let file = this.$refs.collectionUpload.files[0]

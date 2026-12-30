@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://tools.erik.xyz"><img src="static/logo.png" alt="Postwoman logo" height="160"></a>
+  <a href="https://tools.erik.xyz"><img src="static/logo.png" alt="All-FC logo" height="160"></a>
   <br>
   <br>
   <p>
@@ -17,6 +17,10 @@
     <sub>Maintained at <a href="https://github.com/erikwang2013/tools">erikwang2013/tools</a></sub>
   </p>
 </div>
+
+---
+
+**Language:** **English** | [简体中文](README.zh-CN.md)
 
 ---
 
@@ -256,7 +260,7 @@ npm run agent                # ws://127.0.0.1:3567/agent
 Startup prints the URL, a random token and the allowed origins:
 
 ```
-Postwoman Agent listening on ws://127.0.0.1:3567/agent
+All-FC Agent listening on ws://127.0.0.1:3567/agent
 Token: <random hex>
 Allowed origins: https://tools.erik.xyz, http://localhost:3000, http://127.0.0.1:3000
 ```
@@ -292,7 +296,7 @@ Open **Settings → Local Agent**, keep the default URL, paste the printed token
 This fork needs **Node 16–18** (Nuxt 2.12's `esm` loader crashes on Node 20+). The checked-in `.npmrc` sets `--openssl-legacy-provider` for webpack 4 on Node 18.
 
 1. [Clone this repo](https://help.github.com/en/articles/cloning-a-repository) with git.
-2. Install dependencies by running `npm ci` within the directory that you cloned (probably `postwoman`).
+2. Install dependencies by running `npm ci` within the directory that you cloned (probably `all-fc`).
 3. Start the development server with `npm run dev`.
 4. Open development site by going to [http://localhost:3000](http://localhost:3000) in your browser.
 
@@ -306,10 +310,10 @@ This fork needs **Node 16–18** (Nuxt 2.12's `esm` loader crashes on Node 20+).
 
 ```bash
 #build the static image
-docker build -t postwoman:latest .
+docker build -t all-fc:latest .
 
 #run
-docker run -p 3000:80 postwoman:latest
+docker run -p 3000:80 all-fc:latest
 ```
 
 The image ships `nginx.conf` with HSTS, CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and `X-Frame-Options`. If you deploy `dist/` to an existing nginx host, merge the `add_header` directives from `nginx.conf` into that vhost.

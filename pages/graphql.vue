@@ -381,7 +381,6 @@
 </style>
 
 <script>
-import axios from "axios"
 import * as gql from "graphql"
 import textareaAutoHeight from "../directives/textareaAutoHeight"
 import { commonHeaders } from "../functions/headers"
@@ -389,6 +388,7 @@ import AceEditor from "../components/ui/ace-editor"
 import QueryEditor from "../components/graphql/queryeditor"
 import { getPlatformSpecialKey } from "~/functions/platformutils"
 import { sendNetworkRequest } from "../functions/network"
+import { normalizeResponse } from "../functions/http-normalize.mjs"
 
 export default {
   directives: {
@@ -625,17 +625,9 @@ export default {
           data: query,
         }
 
-        const proxyEnabled = this.$store.state.postwoman.settings.PROXY_ENABLED
-        const proxyUrl = this.$store.state.postwoman.settings.PROXY_URL
-        if (proxyEnabled && !proxyUrl) throw new Error("Proxy URL is not configured")
-        const reqConfig = proxyEnabled
-          ? { method: "post", url: proxyUrl, data: reqOptions }
-          : reqOptions
+        const res = await sendNetworkRequest(reqOptions, this.$store)
 
-        const res = await axios(reqConfig)
-
-        const data = this.$store.state.postwoman.settings.PROXY_ENABLED ? res.data : res
-        const schema = gql.buildClientSchema(data.data.data)
+        const schema = gql.buildClientSchema(normalizeResponse(res).data.data)
         this.schema = gql.printSchema(schema, {
           commentDescriptions: true,
         })

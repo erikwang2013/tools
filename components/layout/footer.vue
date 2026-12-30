@@ -33,7 +33,7 @@
           GitHub
         </a>
         <v-popover>
-          <button class="icon" v-tooltip="$t('choose_language')">
+          <button class="icon" :aria-label="$t('choose_language')" v-tooltip="$t('choose_language')">
             <pw-icon name="translate" />
           </button>
           <template slot="popover">
@@ -54,26 +54,34 @@
         :key="qr.key"
         class="donate-card"
         type="button"
-        v-tooltip="'点击放大'"
+        v-tooltip="$t('footer_donate_zoom')"
         @click="openDonate(qr, $event)"
       >
-        <img :src="qr.src" :alt="qr.label + '赞赏收款码'" width="64" height="64" loading="lazy" />
-        <span>{{ qr.label }}赞赏</span>
+        <img
+          :src="qr.src"
+          :alt="qr.label + ' ' + $t('footer_donate')"
+          width="64"
+          height="64"
+          loading="lazy"
+        />
+        <span>{{ qr.label }} {{ $t("footer_donate") }}</span>
       </button>
     </div>
     <div class="footer-legal">
-      <span>备案信息：</span>
+      <span>{{ $t("footer_icp") }}</span>
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">
         粤ICP备2020136226号-3
       </a>
     </div>
     <div class="footer-info" id="busuanzi">
       <span id="busuanzi_container_site_pv">
-        本站总访问量 <b id="busuanzi_value_site_pv">0</b> 次 👀
+        {{ $t("footer_pv_prefix") }} <b id="busuanzi_value_site_pv">0</b>
+        {{ $t("footer_pv_suffix") }}
       </span>
       <span class="dot">·</span>
       <span id="busuanzi_container_site_uv">
-        访客数 <b id="busuanzi_value_site_uv">0</b> 人次 🧑‍🚀
+        {{ $t("footer_uv_prefix") }} <b id="busuanzi_value_site_uv">0</b>
+        {{ $t("footer_uv_suffix") }}
       </span>
     </div>
 
@@ -82,8 +90,13 @@
         <ul>
           <li>
             <div class="flex-wrap">
-              <h3 class="title">{{ donatePreview.label }}赞赏</h3>
-              <button ref="donateClose" class="icon" @click="closeDonate">
+              <h3 class="title">{{ donatePreview.label }} {{ $t("footer_donate") }}</h3>
+              <button
+                ref="donateClose"
+                class="icon"
+                :aria-label="$t('close')"
+                @click="closeDonate"
+              >
                 <pw-icon name="close" />
               </button>
             </div>
@@ -94,9 +107,9 @@
         <img
           class="donate-qr-large"
           :src="donatePreview.src"
-          :alt="donatePreview.label + '赞赏收款码'"
+          :alt="donatePreview.label + ' ' + $t('footer_donate')"
         />
-        <p class="info">请使用{{ donatePreview.label }}扫码赞赏，感谢支持 ❤️</p>
+        <p class="info">{{ $t("footer_donate_hint", { app: donatePreview.label }) }}</p>
       </div>
       <div slot="footer"></div>
     </modal>
@@ -215,10 +228,6 @@ export default {
       version: {},
       donatePreview: null,
       donateReturnFocus: null,
-      donateQrs: [
-        { key: "wechat", label: "微信", src: "/images/wechat-pay.jpg" },
-        { key: "alipay", label: "支付宝", src: "/images/alipay-pay.jpg" },
-      ],
     }
   },
 
@@ -236,6 +245,12 @@ export default {
   },
 
   computed: {
+    donateQrs() {
+      return [
+        { key: "wechat", label: this.$t("footer_donate_wechat"), src: "/images/wechat-pay.jpg" },
+        { key: "alipay", label: this.$t("footer_donate_alipay"), src: "/images/alipay-pay.jpg" },
+      ]
+    },
     availableLocales() {
       return this.$i18n.locales.filter(i => i.code !== this.$i18n.locale)
     },

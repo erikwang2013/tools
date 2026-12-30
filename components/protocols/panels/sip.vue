@@ -51,15 +51,16 @@ export default {
       try {
         const module = await import("sip.js")
         const sip = module.default || module
+        const user = this.fields.authUser
+        const domain = String(this.fields.sipUri || "").split("@")[1]
+        if (!user || !domain) throw new Error("SIP URI must be user@domain")
+        await this.disconnect()
         let server = this.fields.wsUrl
         if (this.fields.transport === "agent") {
           const opened = await agentClient.open("ws-bridge", { targetUrl: this.fields.wsUrl })
           this.bridgeSessionId = opened.sessionId
           server = opened.payload.url
         }
-        const user = this.fields.authUser
-        const domain = String(this.fields.sipUri || "").split("@")[1]
-        if (!user || !domain) throw new Error("SIP URI must be user@domain")
         const uri = sip.UserAgent.makeURI(`sip:${user}@${domain}`)
         this.userAgent = new sip.UserAgent({ uri, transportOptions: { server } })
         await this.userAgent.start()
@@ -69,6 +70,7 @@ export default {
         this.connected = true
         this.log("SIP connected")
       } catch (error) {
+        this.releaseBridge()
         this.fail(error)
       } finally {
         this.busy = false
@@ -90,14 +92,17 @@ export default {
         this.busy = false
       }
     },
+    releaseBridge() {
+      if (this.bridgeSessionId) agentClient.close(this.bridgeSessionId).catch(() => {})
+      this.bridgeSessionId = null
+    },
     async disconnect() {
       if (this.registerer) await this.registerer.unregister().catch(() => {})
       if (this.userAgent) await this.userAgent.stop().catch(() => {})
       this.registerer = null
       this.userAgent = null
       this.connected = false
-      if (this.bridgeSessionId) agentClient.close(this.bridgeSessionId).catch(() => {})
-      this.bridgeSessionId = null
+      this.releaseBridge()
     },
   },
 }

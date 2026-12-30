@@ -36,13 +36,13 @@ export default {
       htmlAttrs: {
         lang: this.localeIso,
       },
-      title: `${seo.title} · Postwoman`,
+      title: `${seo.title} · All-FC`,
       meta: [
         { hid: "description", name: "description", content: seo.description },
-        { hid: "og:title", property: "og:title", content: `${seo.title} · Postwoman` },
+        { hid: "og:title", property: "og:title", content: `${seo.title} · All-FC` },
         { hid: "og:description", property: "og:description", content: seo.description },
         { hid: "og:url", property: "og:url", content: canonical },
-        { hid: "twitter:title", name: "twitter:title", content: `${seo.title} · Postwoman` },
+        { hid: "twitter:title", name: "twitter:title", content: `${seo.title} · All-FC` },
         { hid: "twitter:description", name: "twitter:description", content: seo.description },
         { hid: "twitter:url", name: "twitter:url", content: canonical },
       ],
@@ -62,9 +62,9 @@ export default {
             "@type": "BreadcrumbList",
             itemListElement:
               path === "/"
-                ? [{ "@type": "ListItem", position: 1, name: "Postwoman", item: canonical }]
+                ? [{ "@type": "ListItem", position: 1, name: "All-FC", item: canonical }]
                 : [
-                    { "@type": "ListItem", position: 1, name: "Postwoman", item: `${SITE_URL}/` },
+                    { "@type": "ListItem", position: 1, name: "All-FC", item: `${SITE_URL}/` },
                     { "@type": "ListItem", position: 2, name: seo.title, item: canonical },
                   ],
           },

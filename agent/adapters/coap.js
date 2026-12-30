@@ -19,12 +19,14 @@ module.exports = {
     if (config.accept) request.setOption("Accept", config.accept)
     if (config.contentType) request.setOption("Content-Format", config.contentType)
     if (config.observe) request.setOption("Observe", 0)
-    const timer = setTimeout(() => {
-      emit({ type: "error", payload: { message: "CoAP request timed out" } })
-      try {
-        request.reset()
-      } catch {}
-    }, Number(config.timeoutMs) || 30000)
+    const timer = config.observe
+      ? null
+      : setTimeout(() => {
+          emit({ type: "error", payload: { message: "CoAP request timed out" } })
+          try {
+            request.reset()
+          } catch {}
+        }, Number(config.timeoutMs) || 30000)
     let closed = false
 
     request.on("response", response => {

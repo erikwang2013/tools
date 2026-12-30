@@ -1,9 +1,16 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { createRequire } from "node:module"
+import fs from "node:fs"
 import { GROUPS, GROUP_ICONS, protocols, getProtocol } from "../protocols/registry.mjs"
-const require = createRequire(import.meta.url)
-const adapters = require("../agent/adapters/index.js")
+
+// Parsed from source so this test needs no agent/node_modules.
+const adapterSource = fs.readFileSync(
+  new URL("../agent/adapters/index.js", import.meta.url),
+  "utf8"
+)
+const adapterIds = new Set(
+  [...adapterSource.matchAll(/^\s*"?([\w-]+)"?:\s*\(\)\s*=>\s*require/gm)].map(m => m[1])
+)
 
 const FIELD_TYPES = new Set([
   "text",
@@ -49,7 +56,7 @@ test("registry is internally consistent", () => {
       if (f.type === "select") assert.ok(Array.isArray(f.options) && f.options.length > 0)
     }
     if (p.transport === "agent") {
-      assert.equal(typeof adapters[p.id]?.create, "function", `missing adapter for ${p.id}`)
+      assert.ok(adapterIds.has(p.id), `missing adapter for ${p.id}`)
     }
     if (p.transport === "http") {
       assert.equal(typeof p.buildRequest, "function", `missing builder for ${p.id}`)

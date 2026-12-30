@@ -1,8 +1,8 @@
 <template>
   <transition name="modal" appear>
-    <div class="modal-backdrop">
+    <div class="modal-backdrop" @click.self="$emit('close')">
       <div class="modal-wrapper">
-        <div class="modal-container">
+        <div class="modal-container" role="dialog" aria-modal="true" ref="container" tabindex="-1">
           <div class="modal-header">
             <slot name="header"></slot>
           </div>
@@ -19,6 +19,50 @@
     </div>
   </transition>
 </template>
+
+<script>
+const FOCUSABLE =
+  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+
+export default {
+  mounted() {
+    this.previousFocus = document.activeElement
+    this.onKeydown = event => {
+      if (event.key === "Escape") {
+        this.$emit("close")
+        return
+      }
+      if (event.key !== "Tab") return
+      const container = this.$refs.container
+      if (!container) return
+      const focusables = container.querySelectorAll(FOCUSABLE)
+      if (!focusables.length) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === container)) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener("keydown", this.onKeydown)
+    const container = this.$refs.container
+    if (container) {
+      const first = container.querySelector(FOCUSABLE)
+      ;(first || container).focus()
+    }
+  },
+  beforeDestroy() {
+    document.removeEventListener("keydown", this.onKeydown)
+    if (this.previousFocus && typeof this.previousFocus.focus === "function") {
+      this.previousFocus.focus()
+    }
+  },
+}
+</script>
+
 <style scoped lang="scss">
 .modal-backdrop {
   position: fixed;

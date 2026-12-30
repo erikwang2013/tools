@@ -74,6 +74,7 @@ class Reader {
     this.offset = 0
   }
   require(size) {
+    if (!Number.isInteger(size) || size < 0) throw new Error("invalid Thrift size")
     if (this.offset + size > this.buffer.length) throw new Error("Incomplete Thrift message")
   }
   i8() {
@@ -112,6 +113,7 @@ class Reader {
   }
   string() {
     const length = this.i32()
+    if (length < 0) throw new Error("invalid Thrift string length")
     this.require(length)
     const value = this.buffer.subarray(this.offset, this.offset + length).toString("utf8")
     this.offset += length
@@ -188,6 +190,7 @@ function readValue(reader, code, structs) {
     case TYPE_CODES.set: {
       const inner = reader.i8()
       const size = reader.i32()
+      if (size < 0) throw new Error("invalid Thrift collection size")
       const values = []
       for (let i = 0; i < size; i += 1) values.push(readValue(reader, inner, structs))
       return values
@@ -196,6 +199,7 @@ function readValue(reader, code, structs) {
       const keyCode = reader.i8()
       const valueCode = reader.i8()
       const size = reader.i32()
+      if (size < 0) throw new Error("invalid Thrift collection size")
       const value = {}
       for (let i = 0; i < size; i += 1) {
         const key = readValue(reader, keyCode, structs)

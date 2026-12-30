@@ -1,10 +1,10 @@
 // Some helpful application constants.
 // TODO: Use these when rendering the pages (rather than just for head/meta tags...)
 export const meta = {
-  name: "Postwoman",
+  name: "All-FC",
   shortDescription: "免费快速的 API 调试与多协议工作台",
   description:
-    "Postwoman 是本地优先的在线 API 请求构建与调试工具，支持 REST、GraphQL、WebSocket、SSE、Socket.IO、MQTT，以及 TCP/UDP、SOAP、gRPC、Kafka、Modbus 等 39 种协议。免费、随开随用，是 Postman 的网页替代方案。",
+    "All-FC 是本地优先的在线 API 请求构建与调试工具，支持 REST、GraphQL、WebSocket、SSE、Socket.IO、MQTT，以及 TCP/UDP、SOAP、gRPC、Kafka、Modbus 等 39 种协议。免费、随开随用，是 Postman 的网页替代方案。",
 }
 const {
   SITE_URL: siteUrl,
@@ -86,7 +86,7 @@ const localeAlternates = locales.map(locale => ({
   hreflang: locale.iso,
   href: `${siteUrl}${locale.code === defaultLocale ? "/" : "/" + locale.code}`,
 }))
-const sitemapPages = ["", "/doc", "/graphql", "/realtime", "/settings", "/protocols", "/guide"]
+const sitemapPages = ["", "/doc", "/graphql", "/realtime", "/settings", "/protocols", "/guide", "/about"]
 const sitemapRoutes = locales
   .map(locale => {
     const prefix = locale.code === defaultLocale ? "" : `/${locale.code}`
@@ -151,7 +151,7 @@ export default {
       {
         name: "keywords",
         content:
-          "postwoman, tools.erik.xyz, API 调试, 在线 API 测试, API 请求构建器, 接口调试, 接口测试, postman 替代, REST, GraphQL, WebSocket, SSE, Socket.IO, MQTT, TCP, UDP, SOAP, gRPC, Kafka, Modbus, OPC UA, 多协议调试",
+          "all-fc, tools.erik.xyz, API 调试, 在线 API 测试, API 请求构建器, 接口调试, 接口测试, postman 替代, REST, GraphQL, WebSocket, SSE, Socket.IO, MQTT, TCP, UDP, SOAP, gRPC, Kafka, Modbus, OPC UA, 多协议调试",
       },
       {
         hid: "robots",
@@ -259,11 +259,11 @@ export default {
       },
       {
         property: "og:image:alt",
-        content: "Postwoman — API 请求调试与多协议工作台",
+        content: "All-FC — API 请求调试与多协议工作台",
       },
       {
         name: "twitter:image:alt",
-        content: "Postwoman — API 请求调试与多协议工作台",
+        content: "All-FC — API 请求调试与多协议工作台",
       },
     ],
     link: [
@@ -530,16 +530,16 @@ export default {
               ""
             ) || "/"
             const seo = seoRoutes[pagePath] || seoRoutes["/"]
-            const pageTitle = `${seo.title} · Postwoman`
+            const pageTitle = `${seo.title} · All-FC`
             const description = escapeHtml(seo.description)
             const breadcrumb = {
               "@context": "https://schema.org",
               "@type": "BreadcrumbList",
               itemListElement:
                 pagePath === "/"
-                  ? [{ "@type": "ListItem", position: 1, name: "Postwoman", item: canonical }]
+                  ? [{ "@type": "ListItem", position: 1, name: "All-FC", item: canonical }]
                   : [
-                      { "@type": "ListItem", position: 1, name: "Postwoman", item: `${siteUrl}/` },
+                      { "@type": "ListItem", position: 1, name: "All-FC", item: `${siteUrl}/` },
                       { "@type": "ListItem", position: 2, name: seo.title, item: canonical },
                     ],
             }

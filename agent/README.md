@@ -1,6 +1,6 @@
-# Postwoman Agent
+# All-FC Agent
 
-Local WebSocket agent that gives the Postwoman Protocol Lab access to raw sockets and protocols a
+Local WebSocket agent that gives the All-FC Protocol Lab access to raw sockets and protocols a
 browser cannot speak directly: TCP/UDP, raw sockets, Unix sockets, RTSP, RTMP, RTP/RTCP, ISO 8583,
 HTTP/2-H3, gRPC, Dubbo, Thrift, Hessian, AMQP, Kafka, STOMP-TCP, CoAP/LwM2M, OPC UA, Modbus, DNP3,
 IEC 104 and BACnet/IP. Its control plane binds to `127.0.0.1` only, so it cannot be reached from
@@ -20,7 +20,7 @@ npm run agent
 The agent prints the listening URL, the token and the allowed origins:
 
 ```
-Postwoman Agent listening on ws://127.0.0.1:3567/agent
+All-FC Agent listening on ws://127.0.0.1:3567/agent
 Token: 1f0c...<random hex>
 Allowed origins: https://tools.erik.xyz, http://localhost:3000, http://127.0.0.1:3000
 Press Ctrl+C to stop.
@@ -84,7 +84,7 @@ unaffected. Use Chrome or Edge.
   `agent/config.json` can only be selected by name from the page; the page cannot add or modify
   commands, args or environment variables.
 - OPC UA uses SecurityPolicy None and creates a debug client certificate under
-  `~/.postwoman-agent/opcua` on first use (OpenSSL must be on `PATH`).
+  `~/.all-fc-agent/opcua` on first use (OpenSSL must be on `PATH`).
 
 ## MCP server config
 

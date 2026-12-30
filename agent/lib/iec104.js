@@ -101,8 +101,12 @@ function parseAsdu(asdu) {
   }
   if (typeId === 1) {
     let offset = 6
-    let ioa = sequence ? asdu.readUIntLE(offset, 3) : 0
-    if (sequence) offset += 3
+    let ioa = 0
+    if (sequence) {
+      if (offset + 3 > asdu.length) return { typeId, cause, commonAddress, sequence, count, values }
+      ioa = asdu.readUIntLE(offset, 3)
+      offset += 3
+    }
     for (let i = 0; i < count; i += 1) {
       if (!sequence) {
         if (offset + 3 > asdu.length) break
@@ -115,8 +119,12 @@ function parseAsdu(asdu) {
     }
   } else if (typeId === 9 || typeId === 11) {
     let offset = 6
-    let ioa = sequence ? asdu.readUIntLE(offset, 3) : 0
-    if (sequence) offset += 3
+    let ioa = 0
+    if (sequence) {
+      if (offset + 3 > asdu.length) return { typeId, cause, commonAddress, sequence, count, values }
+      ioa = asdu.readUIntLE(offset, 3)
+      offset += 3
+    }
     for (let i = 0; i < count; i += 1) {
       if (!sequence) {
         if (offset + 3 > asdu.length) break

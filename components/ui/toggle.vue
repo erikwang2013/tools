@@ -1,6 +1,13 @@
 <template>
-  <div @click="toggle()">
-    <label class="toggle" :class="{ on: on }" ref="toggle">
+  <div
+    role="switch"
+    :aria-checked="on ? 'true' : 'false'"
+    tabindex="0"
+    @click="toggle()"
+    @keydown.enter.prevent="toggle()"
+    @keydown.space.prevent="toggle()"
+  >
+    <label class="toggle" :class="{ on: on }">
       <span class="handle"></span>
     </label>
     <label class="caption">
@@ -90,8 +97,7 @@ export default {
 
   methods: {
     toggle() {
-      const containsOnClass = this.$refs.toggle.classList.toggle("on")
-      this.$emit("change", containsOnClass)
+      this.$emit("change", !this.on)
     },
   },
 }

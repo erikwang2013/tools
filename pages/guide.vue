@@ -11,7 +11,7 @@
         </nuxt-link>
         <a
           class="guide-button ghost"
-          href="https://github.com/erikwang2013/tools/tree/release/v1.11.1"
+          href="https://github.com/erikwang2013/tools/tree/v1.11.1"
           target="_blank"
           rel="noopener"
         >
@@ -70,7 +70,7 @@
       <div class="link-grid">
         <a
           class="link-card"
-          href="https://github.com/erikwang2013/tools/tree/release/v1.11.1"
+          href="https://github.com/erikwang2013/tools/tree/v1.11.1"
           target="_blank"
           rel="noopener"
         >
@@ -83,7 +83,7 @@
         </a>
         <a
           class="link-card"
-          href="https://github.com/erikwang2013/tools/blob/release/v1.11.1/docs/protocol-lab.md"
+          href="https://github.com/erikwang2013/tools/blob/v1.11.1/docs/protocol-lab.md"
           target="_blank"
           rel="noopener"
         >
@@ -374,7 +374,7 @@ h1 {
 <script>
 export default {
   head() {
-    const title = `${this.$t("guide")} · Postwoman`
+    const title = `${this.$t("guide")} · All-FC`
     const description = this.$t("guide_lead")
     return {
       title,

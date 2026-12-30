@@ -10,7 +10,7 @@
             v-model="filterText"
           />
         </li>
-        <button class="icon">
+        <button class="icon" type="button" :aria-label="$t('search')">
           <pw-icon name="search" />
         </button>
       </div>
@@ -25,7 +25,9 @@
         <div class="show-on-large-screen">
           <button
             class="icon"
+            type="button"
             :class="{ stared: entry.star }"
+            :aria-label="!entry.star ? $t('add_star') : $t('remove_star')"
             @click="toggleStar(entry)"
             v-tooltip="{
               content: !entry.star ? $t('add_star') : $t('remove_star'),
@@ -58,7 +60,12 @@
             </button>
           </li> -->
           <v-popover>
-            <button class="tooltip-target icon" v-tooltip="$t('options')">
+            <button
+              class="tooltip-target icon"
+              type="button"
+              :aria-label="$t('options')"
+              v-tooltip="$t('options')"
+            >
               <pw-icon name="more" />
             </button>
             <template slot="popover">
@@ -180,7 +187,12 @@
           <span>{{ $t("clear_all") }}</span>
         </button>
         <v-popover>
-          <button class="tooltip-target icon" v-tooltip="$t('sort')">
+          <button
+            class="tooltip-target icon"
+            type="button"
+            :aria-label="$t('sort')"
+            v-tooltip="$t('sort')"
+          >
             <pw-icon name="sort" />
           </button>
           <template slot="popover">
@@ -237,6 +249,8 @@
           <button
             class="icon"
             id="confirm-clear-history-button"
+            type="button"
+            :aria-label="$t('yes')"
             @click="clearHistory"
             v-tooltip="$t('yes')"
           >
@@ -245,6 +259,8 @@
           <button
             class="icon"
             id="reject-clear-history-button"
+            type="button"
+            :aria-label="$t('no')"
             @click="disableHistoryClearing"
             v-tooltip="$t('no')"
           >

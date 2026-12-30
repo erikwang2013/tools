@@ -22,7 +22,7 @@ const ROUTES = {
   },
   "/doc": {
     title: "集合文档生成",
-    description: "导入 Postwoman 集合，生成可分享的 API 文档。",
+    description: "导入 All-FC 集合，生成可分享的 API 文档。",
   },
   "/settings": {
     title: "设置",
@@ -30,7 +30,11 @@ const ROUTES = {
   },
   "/guide": {
     title: "使用指南",
-    description: "Postwoman 快速开始、实时连接、协议实验台、本地 Agent 和快捷键教程。",
+    description: "All-FC 快速开始、实时连接、协议实验台、本地 Agent 和快捷键教程。",
+  },
+  "/about": {
+    title: "关于",
+    description: "关于 All-FC：项目介绍、参考项目与开源致谢。",
   },
 }
 

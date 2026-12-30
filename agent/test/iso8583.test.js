@@ -33,6 +33,24 @@ test("rejects an unknown field", () => {
   assert.throws(() => encodeIso8583({ mti: "0200", fields: { 999: "x" } }, {}), /field 999/i)
 })
 
+test("rejects a non-numeric ASCII length header instead of looping", () => {
+  assert.throws(
+    () =>
+      decodeIso8583(Buffer.from("ab00000000000000000000"), {
+        lengthHeader: "2",
+        lengthEncoding: "ascii",
+      }),
+    /length header/
+  )
+})
+
+test("rejects an unsupported lengthHeader at create time", async () => {
+  await assert.rejects(
+    adapter.create({ host: "127.0.0.1", port: 1, lengthHeader: "bogus" }, () => {}),
+    /lengthHeader/
+  )
+})
+
 test("adapter sends and decodes a response", async () => {
   const server = net.createServer(socket => {
     socket.once("data", chunk => {

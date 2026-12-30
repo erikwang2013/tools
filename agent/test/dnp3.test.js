@@ -3,12 +3,21 @@ const assert = require("node:assert/strict")
 const net = require("node:net")
 const CRCLib = require("dnp3-crc")
 const {
+  buildDirectOperate,
   buildLinkFrame,
   buildReadRequest,
   parseApplication,
   parseLinkFrame,
 } = require("../lib/dnp3")
 const adapter = require("../adapters/dnp3")
+
+test("direct operate builds a complete 19-byte CROB frame", () => {
+  const frame = buildDirectOperate({ index: 7, value: 1 })
+  assert.equal(frame.length, 19)
+  assert.equal(frame.readUInt16LE(6), 7)
+  assert.equal(frame[8], 0x41)
+  assert.equal(frame[18], 0)
+})
 
 test("round-trips a link frame with CRC checks", () => {
   const userData = buildReadRequest()

@@ -1,6 +1,6 @@
 <template>
   <span class="logo-mark">
-    <svg viewBox="0 0 32 32" role="img" aria-label="Postwoman">
+    <svg viewBox="0 0 32 32" role="img" aria-label="All-FC">
       <rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" />
       <path
         d="M9 12.5h12.5M18.5 8l4 4.5-4 4.5M23 19.5H10.5M13.5 15.5l-4 4 4 4"

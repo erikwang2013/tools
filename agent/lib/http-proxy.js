@@ -99,6 +99,9 @@ function createHttpProxy({ token, origins = [], allowNoOrigin = false, fetchImpl
     const upstreamHeaders = Object.fromEntries(upstream.headers)
     const contentType = upstream.headers.get("content-type") || ""
     if (contentType.includes("text/event-stream")) {
+      delete upstreamHeaders["content-encoding"]
+      delete upstreamHeaders["content-length"]
+      delete upstreamHeaders["transfer-encoding"]
       res.writeHead(upstream.status, { ...upstreamHeaders, ...cors })
       if (upstream.body) Readable.fromWeb(upstream.body).pipe(res)
       else res.end()
@@ -106,7 +109,7 @@ function createHttpProxy({ token, origins = [], allowNoOrigin = false, fetchImpl
     }
 
     try {
-      const buffer = await readCapped(upstream)
+      const buffer = upstream.body ? await readCapped(upstream) : Buffer.alloc(0)
       const encoding = isTextual(contentType) ? "utf8" : "base64"
       delete upstreamHeaders["content-encoding"]
       delete upstreamHeaders["content-length"]

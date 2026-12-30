@@ -15,7 +15,7 @@ module.exports = {
     }
     const timeoutMs = Number(config.timeoutMs) || 30000
     const kafka = new Kafka({
-      clientId: "postwoman-agent",
+      clientId: "all-fc-agent",
       brokers,
       connectionTimeout: timeoutMs,
       retry: { retries: 0 },
@@ -66,7 +66,7 @@ module.exports = {
         })
     }
 
-    consumer = kafka.consumer({ groupId: config.groupId || `postwoman-${Date.now().toString(36)}` })
+    consumer = kafka.consumer({ groupId: config.groupId || `all-fc-${Date.now().toString(36)}` })
     return consumer
       .connect()
       .then(async () => {
